@@ -171,6 +171,11 @@ nav a:hover {
     background: #f0d397;
 }
 
+#storyList > p {
+    color: #aaa;
+    font-size: 14px;
+}
+
 footer {
     text-align: center;
     padding: 30px;
@@ -253,45 +258,104 @@ footer {
         <p>Discover stories worth getting lost in.</p>
     </div>
 
-    <div class="stories">
-
-        <article class="story">
-
-            <a class="poster-link" href="stories/neem-gali.html"
-               aria-label="Read Neem Wali Gali">
-                <div class="poster">
-                    <img
-                        src="assets/posters/neem-gali.png"
-                        alt="Neem Wali Gali cinematic story poster">
-                </div>
-            </a>
-
-            <div class="details">
-
-                <span class="genre">Mystery • Drama</span>
-
-                <h3>Neem Wali Gali</h3>
-
-                <p>
-                    Seven houses. One hundred years
-                    of silence. One buried truth.
-                </p>
-
-                <a class="read"
-                   href="stories/neem-gali.html">
-                   READ STORY →
-                </a>
-
-            </div>
-
-        </article>
-
+    <div class="stories" id="storyList">
+        <p>Loading stories...</p>
     </div>
+
 </section>
 
 <footer>
     © 2026 StoryVerse. All Rights Reserved.
 </footer>
+
+<script>
+async function loadStories() {
+
+    const storyList = document.getElementById("storyList");
+
+    try {
+
+        const response = await fetch("./stories.json");
+
+        if (!response.ok) {
+            throw new Error("Catalogue not found");
+        }
+
+        const stories = await response.json();
+
+        storyList.innerHTML = "";
+
+        if (!Array.isArray(stories) || stories.length === 0) {
+            storyList.textContent = "No stories available yet.";
+            return;
+        }
+
+        stories.forEach(story => {
+
+            const article = document.createElement("article");
+            article.className = "story";
+
+            const posterLink = document.createElement("a");
+            posterLink.className = "poster-link";
+            posterLink.href = story.story;
+            posterLink.setAttribute(
+                "aria-label",
+                "Read " + story.title
+            );
+
+            const poster = document.createElement("div");
+            poster.className = "poster";
+
+            const img = document.createElement("img");
+            img.src = story.poster;
+            img.alt = story.title + " story poster";
+            img.loading = "lazy";
+
+            poster.appendChild(img);
+            posterLink.appendChild(poster);
+
+            const details = document.createElement("div");
+            details.className = "details";
+
+            const genre = document.createElement("span");
+            genre.className = "genre";
+            genre.textContent = story.genre || "Story";
+
+            const title = document.createElement("h3");
+            title.textContent = story.title;
+
+            const description = document.createElement("p");
+            description.textContent = story.description || "";
+
+            const read = document.createElement("a");
+            read.className = "read";
+            read.href = story.story;
+            read.textContent = "READ STORY →";
+
+            details.appendChild(genre);
+            details.appendChild(title);
+            details.appendChild(description);
+            details.appendChild(read);
+
+            article.appendChild(posterLink);
+            article.appendChild(details);
+
+            storyList.appendChild(article);
+
+        });
+
+    } catch (error) {
+
+        storyList.textContent =
+            "Unable to load stories. Please try again later.";
+
+        console.error("StoryVerse:", error);
+
+    }
+}
+
+loadStories();
+</script>
 
 </body>
 </html>
