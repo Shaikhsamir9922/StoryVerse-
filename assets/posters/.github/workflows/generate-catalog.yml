@@ -1,0 +1,92 @@
+name: Generate Story Catalogue
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'stories/**'
+      - 'assets/posters/**'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate story catalogue
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          class TitleParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside_title = False
+                  self.title = ""
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "title":
+                      self.inside_title = True
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "title":
+                      self.inside_title = False
+
+              def handle_data(self, data):
+                  if self.inside_title:
+                      self.title += data
+
+          stories_dir = Path("stories")
+          posters_dir = Path("assets/posters")
+          extensions = [".png", ".jpg", ".jpeg", ".webp"]
+
+          catalogue = []
+
+          for story in sorted(stories_dir.glob("*.html")):
+              slug = story.stem
+              parser = TitleParser()
+              parser.feed(story.read_text(encoding="utf-8"))
+
+              title = parser.title.strip() or slug.replace("-", " ").title()
+
+              poster = next(
+                  (posters_dir / (slug + ext)
+                   for ext in extensions
+                   if (posters_dir / (slug + ext)).exists()),
+                  None
+              )
+
+              if poster is None:
+                  print(f"Skipping {story}: poster not found")
+                  continue
+
+              catalogue.append({
+                  "title": title,
+                  "story": f"stories/{story.name}",
+                  "poster": str(poster)
+              })
+
+          Path("stories.json").write_text(
+              json.dumps(catalogue, indent=2, ensure_ascii=False),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Commit catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stories.json
+          git diff --cached --quiet || (
+            git commit -m "Automatically update story catalogue"
+            git push
+          )
