@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>नीम वाली गली — संवादात्मक कथा-अनुभव</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Nocturne: Prussian midnight tiers */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --focus: #dfaa5b;
+
+      /* Fonts (Devanagari listed first for non-Latin script clarity) */
+      --font-headline: 'Noto Serif Devanagari', 'EB Garamond', serif;
+      --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Devanagari', 'JetBrains Mono', monospace;
+      --font-num: 'JetBrains Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 86% 14%, rgba(223, 170, 91, 0.1), transparent 48%);
+      --fog-glow: radial-gradient(circle at 18% 82%, rgba(124, 196, 232, 0.06), transparent 50%);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Container without block-axis overflow so sticky scroller works */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .wrap * { min-width: 0; }
+
+    /* PIN CORE — sticky scroller layout */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: grid;
+      align-content: center;
+      margin: 0;
+      padding: var(--space-md) 0;
+    }
+    .steps {
+      padding: 18vh 0 24vh;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+      padding: var(--space-md) 0;
+    }
+
+    @media (max-width: 880px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        position: sticky;
+        top: 0;
+        min-height: auto;
+        z-index: 5;
+        background: var(--background);
+        padding: var(--space-xs) 0;
+        border-bottom: var(--hairline);
+      }
+      .gali-svg { min-height: 190px; max-height: 34vh; }
+      .steps { padding: var(--space-md) 0 var(--space-xl); }
+      .step { min-height: 56vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Nocturne Typography & Hierarchy */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: none;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: none;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-top: var(--space-sm);
+    }
+
+    .num-mono {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panels & Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+    }
+
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 38%, transparent);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow), var(--fog-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin-top: var(--space-sm);
+      font-weight: 600;
+    }
+
+    .hero-title .accent-word {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .hero-lede {
+      max-width: 60ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 0;
+      font-size: var(--body-size);
+    }
+
+    .hero-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .stat-stack {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.15;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .stat-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Framing */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .section-head {
+      max-width: 70ch;
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-head h2 {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+
+    .section-head p {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Scrollytelling Cards & Graphic */
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      opacity: 0.48;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: none;
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .step-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .step-card p {
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+    }
+
+    .step-quote {
+      margin: var(--space-sm) 0 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: 2px solid var(--primary);
+      background: var(--brass-tint);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    /* Sticky Graphic Frame */
+    .map-panel {
+      width: 100%;
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .map-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .map-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      position: relative;
+    }
+
+    .gali-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 300px;
+    }
+
+    .map-caption-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .map-caption-text {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      flex: 1 1 260px;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .btn:active:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-step-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-family: var(--font-num);
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-step-dot:hover {
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    .btn-step-dot.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* SVG Interactive Elements */
+    .svg-house {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .svg-house rect.house-body {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-house.is-highlighted rect.house-body {
+      fill: var(--surface-container-high);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .svg-house.is-danger rect.house-body {
+      fill: var(--primary-container);
+      stroke: var(--error);
+      stroke-width: 2;
+    }
+    .svg-house.is-peace rect.house-body {
+      fill: var(--surface-container-high);
+      stroke: var(--positive);
+      stroke-width: 2;
+    }
+    .svg-label {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .svg-sublabel {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 9.5px;
+    }
+    .svg-num {
+      fill: var(--tertiary);
+      font-family: var(--font-num);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .svg-fade {
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-fade.is-visible {
+      opacity: 1;
+    }
+
+    /* Section 2: Seven Houses Explorer */
+    .house-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .house-tab {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .house-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+
+    .house-tab.is-selected {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-surface);
+      box-shadow: var(--panel-highlight);
+    }
+
+    .house-tab .tab-num {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .house-tab .tab-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .dossier-col {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .dossier-col h4 {
+      font-size: 1.05rem;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-col.secret h4 { color: var(--error); }
+    .dossier-col.truth h4 { color: var(--positive); }
+
+    .excuse-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Nocturne Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td strong { color: var(--on-surface); font-weight: 600; }
+
+    /* Section 3: Ledger & 25-Day Ritual */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .ledger-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .thumb-mark {
+      aspect-ratio: 1;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-num);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .thumb-mark.is-guilt {
+      background: var(--error-tint);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--error);
+    }
+
+    .thumb-mark.is-atonement {
+      background: var(--positive-tint);
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--positive);
+    }
+
+    .ritual-days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .day-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-btn:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .day-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Section 4: Counting 1 to 7 */
+    .count-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+
+    .count-node {
+      min-height: 64px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .count-node:hover {
+      border-color: var(--tertiary);
+      transform: translateY(-2px);
+    }
+
+    .count-node.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .count-node.is-seven.is-active {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+
+    .count-digit {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .count-node.is-seven.is-active .count-digit {
+      color: var(--positive);
+    }
+
+    .count-word {
+      font-size: 0.78rem;
+    }
+
+    .count-display {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    /* Section 5: Complete Story Reader */
+    .reader-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .story-chapter {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-md);
+      overflow: hidden;
+    }
+
+    .story-chapter[open] {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .story-chapter summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 56px;
+    }
+
+    .story-chapter summary::-webkit-details-marker { display: none; }
+
+    .chapter-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chapter-kicker {
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .chapter-toggle-hint {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+    }
+
+    .chapter-prose {
+      padding: 0 var(--space-lg) var(--space-xl);
+      border-top: var(--hairline);
+      max-width: 68ch;
+    }
+
+    .chapter-prose p {
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface);
+      line-height: 1.82;
+    }
+
+    .chapter-prose p.chapter-hook {
+      margin-top: var(--space-lg);
+      padding: var(--space-md);
+      border-left: 2px solid var(--primary);
+      background: var(--brass-tint);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+    }
+
+    /* Closing Reflection */
+    .closing-panel {
+      background-color: var(--surface-container);
+      background-image: var(--brass-glow);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      max-width: 74ch;
+      margin: 0 auto;
+    }
+
+    .closing-panel h2 {
+      font-size: var(--headline-size);
+      color: var(--primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .closing-panel p {
+      color: var(--on-surface);
+      margin: var(--space-md) 0 0;
+      line-height: 1.8;
+    }
+
+    .final-whisper {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+      border-radius: var(--rounded);
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+
+    .footer-note {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col-asymmetric,
+      .dossier-grid,
+      .count-display {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero-header { padding: var(--space-xl) 0 var(--space-lg); }
+      .stat-stack { grid-template-columns: 1fr; }
+      .count-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .thumb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .section-block { padding: var(--space-xl) 0; }
+      .panel, .panel-low, .closing-panel { padding: var(--space-md); }
+    }
+  
+    /* Phone reading layout */
+    @media (max-width: 700px) {
+      html, body { font-size: 18px; line-height: 1.85; }
+      .wrap { padding: 0 14px; }
+      .hero-grid, .scrolly, .two-col-asymmetric, .dossier-grid, .count-display {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .hero-title { font-size: 2.5rem; }
+      .hero-nav { gap: 8px; }
+      .nav-pill { font-size: 14px; }
+      .scrolly-graphic {
+        position: relative; top: auto; min-height: 0;
+        z-index: auto; padding: 10px 0;
+      }
+      .gali-svg { width: 100%; height: auto; min-height: 0; max-height: none; }
+      .steps { padding: 8px 0; }
+      .step { min-height: 0; display: block; padding: 8px 0; }
+      .step-card, .step.is-active .step-card {
+        opacity: 1; transform: none; padding: 14px;
+      }
+      .chapter-prose, .chapter-prose p { font-size: 18px; line-height: 1.9; }
+      .section-head { margin-bottom: 18px; }
+      .section-block { padding: 28px 0; }
+      .stat-stack { grid-template-columns: 1fr; }
+      .panel, .panel-low, .closing-panel { padding: 14px; }
+      button, .nav-pill { min-height: 44px; }
+      .chapter-toggle-hint { white-space: normal; }
+      .story-chapter summary { flex-wrap: wrap; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="coord-label">
+            <span class="badge">शिवपुर कस्बा</span>
+            <span class="badge badge-brass">पूस की अमावस · रात ०२:१५</span>
+          </div>
+          <h1 class="hero-title">नीम वाली <span class="accent-word">गली</span></h1>
+          <p class="deck-brass">तीसरी दस्तक से सातवीं गिनती तक — एक साझा भय, सात घरों की चुप्पी और सौ बरस पुराने सच की संवादात्मक कथा</p>
+          <p class="hero-lede">
+            शिवपुर कस्बे की एक सँकरी गली में सात घर इस तरह सटकर बने हैं कि एक रसोई में छौंक लगे तो तीन आँगनों में खाँसी उठती है। पर जब पूस की एक ठंडी रात तीसरे नंबर के घर की नींव के नीचे से कोई दस्तक देने लगा, तो हर घर ने इज़्ज़त के डर से अपना दरवाज़ा और अपना सच भीतर ही दबा लिया।
+          </p>
+          <nav class="hero-nav" aria-label="अनुभाग सूची">
+            <a class="nav-pill" href="#scrolly-section">१. गली का जीवित मानचित्र</a>
+            <a class="nav-pill" href="#houses-section">२. सात घरों की चुप्पी व सच</a>
+            <a class="nav-pill" href="#ledger-section">३. संवत् १९५२ की बही व २५ दिन</a>
+            <a class="nav-pill" href="#counting-section">४. सात तक गिन ले</a>
+            <a class="nav-pill" href="#reader-section">५. संपूर्ण मूल कथा-पाठ</a>
+          </nav>
+        </div>
+
+        <div class="stat-stack" aria-label="कथा के मुख्य आधार">
+          <div class="stat-tile">
+            <span class="stat-value num-mono">७</span>
+            <span class="stat-caption">गली के घर — जो संवत् १९५२ में बाँटी गई लावारिस ज़मीन और एक चारपाई पर बने थे</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value num-mono">२५ दिन</span>
+            <span class="stat-caption">अमावस से अमावस तक का समय — जब हर घर ने पहरा और आहुति साथ दी</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-value num-mono">१०० बरस</span>
+            <span class="stat-caption">नीम की जड़ों में छह पर अटकी गिनती — जिसे एक माँ के सात कहने पर मुक्ति मिली</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: STICKY SCROLLYTELLING MAP -->
+    <section class="section-block" id="scrolly-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">भाग १ · स्क्रॉल के साथ बदलता मानचित्र</span>
+          <h2>सात घटनाओं में नीम वाली गली का बदलता भूगोल और फ़र्श के नीचे का सच</h2>
+          <p>जैसे-जैसे आप सातों घटनाओं से नीचे स्क्रॉल करेंगे, बाईं ओर गली का नक्शा और उसके नीचे दबी चारपाई का स्तर बदलता जाएगा। आप नक्शे के किसी भी घर पर क्लिक करके भी उस घर की स्थिति देख सकते हैं।</p>
+        </div>
+
+        <div class="scrolly">
+          <!-- STICKY GRAPHIC FIGURE -->
+          <figure class="scrolly-graphic" aria-label="नीम वाली गली का संवादात्मक मानचित्र">
+            <div class="map-panel">
+              <div class="map-telemetry">
+                <div>
+                  <span class="badge badge-brass" id="mapBeatBadge">घटना १ / ७</span>
+                  <span class="badge" id="mapTimeBadge">रात ०२:१५ बजे · कोहरा</span>
+                </div>
+                <span class="badge badge-error" id="mapCountBadge">गिनती: सात घरों पर थाप</span>
+              </div>
+
+              <div class="map-well">
+                <svg class="gali-svg" id="galiMapSvg" viewBox="0 0 640 490" role="img" aria-label="नीम वाली गली के सात घरों, नीम के पेड़ और फ़र्श के नीचे की चारपाई का नक्शा">
+                  <!-- Sky / Night Backdrop Bands -->
+                  <rect x="0" y="0" width="640" height="315" fill="var(--background)"></rect>
+                  <rect x="0" y="315" width="640" height="175" fill="var(--surface-container-low)"></rect>
+
+                  <!-- Ground line separating lane and underground -->
+                  <line x1="16" y1="315" x2="624" y2="315" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"></line>
+                  <text x="24" y="334" class="svg-sublabel">फ़र्श के नीचे (भूमिगत स्तर — सौ बरस पुरानी नींव)</text>
+                  <text x="24" y="24" class="svg-sublabel">नीम वाली गली — ऊपर का तल (शिवपुर कस्बा)</text>
+
+                  <!-- Lone Flickering Street Bulb -->
+                  <g id="svgBulbGroup">
+                    <circle cx="92" cy="58" r="24" fill="var(--brass-tint)" opacity="0.7"></circle>
+                    <circle cx="92" cy="58" r="5" fill="var(--primary)"></circle>
+                    <line x1="92" y1="34" x2="92" y2="53" stroke="var(--outline)" stroke-width="1.5"></line>
+                    <text x="104" y="56" class="svg-sublabel">गली का इकलौता बल्ब</text>
+                  </g>
+
+                  <!-- The Narrow Lane (Gali) -->
+                  <rect x="30" y="182" width="580" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                  <text x="320" y="208" text-anchor="middle" class="svg-sublabel">सँकरी गली — सात घरों की सटी हुई देहरियाँ</text>
+
+                  <!-- Handprint & Footstep Trail (Event 1 & 2) -->
+                  <g id="svgTrailLayer" class="svg-fade">
+                    <path d="M 76 198 L 135 170 L 210 170 L 290 170 L 370 170 L 450 170 L 520 230 L 560 170" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 4"></path>
+                    <circle cx="76" cy="198" r="4" fill="var(--error)"></circle>
+                    <circle cx="290" cy="170" r="5" fill="var(--error)"></circle>
+                  </g>
+
+                  <!-- Bhola's Kothri (End of lane) -->
+                  <g class="svg-house" id="svg-house-bhola" tabindex="0" role="button" aria-label="भोला की कोठरी देखें" onclick="focusHouseFromMap('bhola')" onkeydown="handleMapKey(event, 'bhola')">
+                    <rect class="house-body" x="28" y="96" width="76" height="70" rx="4"></rect>
+                    <text x="66" y="122" text-anchor="middle" class="svg-label">भोला कोठरी</text>
+                    <text x="66" y="138" text-anchor="middle" class="svg-sublabel">गली का छोर</text>
+                    <text x="66" y="156" text-anchor="middle" class="svg-num">०</text>
+                  </g>
+
+                  <!-- House 1: Master Shukla -->
+                  <g class="svg-house" id="svg-house-1" tabindex="0" role="button" aria-label="पहला घर: मास्टर शुक्ल देखें" onclick="focusHouseFromMap('h1')" onkeydown="handleMapKey(event, 'h1')">
+                    <rect class="house-body" x="116" y="96" width="76" height="70" rx="4"></rect>
+                    <text x="154" y="120" text-anchor="middle" class="svg-label">मास्टर शुक्ल</text>
+                    <text x="154" y="136" text-anchor="middle" class="svg-sublabel">पहला घर</text>
+                    <text x="154" y="156" text-anchor="middle" class="svg-num">१</text>
+                  </g>
+
+                  <!-- House 2: Savitri Chachi -->
+                  <g class="svg-house" id="svg-house-2" tabindex="0" role="button" aria-label="दूसरा घर: सावित्री चाची देखें" onclick="focusHouseFromMap('h2')" onkeydown="handleMapKey(event, 'h2')">
+                    <rect class="house-body" x="196" y="96" width="76" height="70" rx="4"></rect>
+                    <text x="234" y="120" text-anchor="middle" class="svg-label">सावित्री चाची</text>
+                    <text x="234" y="136" text-anchor="middle" class="svg-sublabel">दूसरा घर</text>
+                    <text x="234" y="156" text-anchor="middle" class="svg-num">२</text>
+                  </g>
+
+                  <!-- House 3: Raghav, Meera, Gudiya (Directly above the cot) -->
+                  <g class="svg-house" id="svg-house-3" tabindex="0" role="button" aria-label="तीसरा घर: राघव और मीरा देखें" onclick="focusHouseFromMap('h3')" onkeydown="handleMapKey(event, 'h3')">
+                    <rect class="house-body" x="276" y="92" width="92" height="74" rx="4"></rect>
+                    <text x="322" y="116" text-anchor="middle" class="svg-label">राघव · मीरा</text>
+                    <text x="322" y="132" text-anchor="middle" class="svg-sublabel">तीसरा घर (गुड़िया)</text>
+                    <text x="322" y="154" text-anchor="middle" class="svg-num">३</text>
+                  </g>
+
+                  <!-- House 4 & 5: Neighboring Houses -->
+                  <g class="svg-house" id="svg-house-4" tabindex="0" role="button" aria-label="चौथा घर देखें" onclick="focusHouseFromMap('h4')" onkeydown="handleMapKey(event, 'h4')">
+                    <rect class="house-body" x="372" y="96" width="72" height="70" rx="4"></rect>
+                    <text x="408" y="120" text-anchor="middle" class="svg-label">चौथा घर</text>
+                    <text x="408" y="136" text-anchor="middle" class="svg-sublabel">पड़ोसी परिवार</text>
+                    <text x="408" y="156" text-anchor="middle" class="svg-num">४</text>
+                  </g>
+
+                  <g class="svg-house" id="svg-house-5" tabindex="0" role="button" aria-label="पाँचवाँ घर देखें" onclick="focusHouseFromMap('h4')" onkeydown="handleMapKey(event, 'h4')">
+                    <rect class="house-body" x="448" y="96" width="72" height="70" rx="4"></rect>
+                    <text x="484" y="120" text-anchor="middle" class="svg-label">पाँचवाँ घर</text>
+                    <text x="484" y="136" text-anchor="middle" class="svg-sublabel">पड़ोसी परिवार</text>
+                    <text x="484" y="156" text-anchor="middle" class="svg-num">५</text>
+                  </g>
+
+                  <!-- House 7: Kavita (Corner House) -->
+                  <g class="svg-house" id="svg-house-7" tabindex="0" role="button" aria-label="कोने वाला घर: कविता देखें" onclick="focusHouseFromMap('h7')" onkeydown="handleMapKey(event, 'h7')">
+                    <rect class="house-body" x="524" y="96" width="84" height="70" rx="4"></rect>
+                    <text x="566" y="120" text-anchor="middle" class="svg-label">कविता का घर</text>
+                    <text x="566" y="136" text-anchor="middle" class="svg-sublabel">कोने वाला घर</text>
+                    <text x="566" y="156" text-anchor="middle" class="svg-num">७</text>
+                  </g>
+
+                  <!-- House 6: Imran & Ammi (Across the lane) -->
+                  <g class="svg-house" id="svg-house-6" tabindex="0" role="button" aria-label="सामने का घर: इमरान व अम्मी देखें" onclick="focusHouseFromMap('h6')" onkeydown="handleMapKey(event, 'h6')">
+                    <rect class="house-body" x="440" y="236" width="128" height="62" rx="4"></rect>
+                    <text x="504" y="260" text-anchor="middle" class="svg-label">इमरान व अम्मी</text>
+                    <text x="504" y="276" text-anchor="middle" class="svg-sublabel">सामने बिजली की दुकान व घर</text>
+                    <text x="504" y="291" text-anchor="middle" class="svg-num">६</text>
+                  </g>
+
+                  <!-- Old Neem Tree & Ritual Circle (Left-center across lane) -->
+                  <g id="svgNeemGroup">
+                    <!-- Trunk going deep into underground roots -->
+                    <path d="M 192 252 L 192 365" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" opacity="0.75"></path>
+                    <!-- Canopy -->
+                    <circle cx="192" cy="242" r="34" fill="var(--surface-container-high)" stroke="var(--positive)" stroke-width="1.5"></circle>
+                    <text x="192" y="245" text-anchor="middle" class="svg-label">पुराना नीम</text>
+                  </g>
+
+                  <!-- Lime Circle & Havan Kund (Events 4–7) -->
+                  <g id="svgRitualLayer" class="svg-fade">
+                    <ellipse cx="192" cy="276" rx="64" ry="20" fill="none" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="5 3" id="svgLimeCircle"></ellipse>
+                    <rect x="180" y="266" width="24" height="16" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+                    <circle cx="192" cy="270" r="6" fill="var(--primary)" id="svgHavanFlame"></circle>
+                    <text x="192" y="306" text-anchor="middle" class="svg-sublabel" id="svgRitualLabel">चूने का घेरा व हवन-कुंड</text>
+                  </g>
+
+                  <!-- 7 Threshold Diyas (Event 4+) -->
+                  <g id="svgDiyasLayer" class="svg-fade">
+                    <circle cx="154" cy="174" r="4" fill="var(--primary)"></circle>
+                    <circle cx="234" cy="174" r="4" fill="var(--primary)"></circle>
+                    <circle cx="322" cy="174" r="4" fill="var(--primary)"></circle>
+                    <circle cx="408" cy="174" r="4" fill="var(--primary)"></circle>
+                    <circle cx="484" cy="174" r="4" fill="var(--primary)"></circle>
+                    <circle cx="504" cy="230" r="4" fill="var(--primary)"></circle>
+                    <circle cx="566" cy="174" r="4" fill="var(--primary)"></circle>
+                  </g>
+
+                  <!-- UNDERGROUND: Floor Crack & Rope (Event 2-3) -->
+                  <g id="svgCrackLayer" class="svg-fade">
+                    <line x1="322" y1="166" x2="322" y2="386" stroke="var(--error)" stroke-width="2" stroke-dasharray="3 3"></line>
+                    <text x="332" y="290" class="svg-sublabel" fill="var(--error)">दरार व लाल रिबन</text>
+                  </g>
+
+                  <!-- UNDERGROUND: The Buried Charpai (Cot) under House 3 -->
+                  <g id="svgCotLayer">
+                    <rect x="272" y="388" width="106" height="32" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></rect>
+                    <line x1="278" y1="420" x2="278" y2="442" stroke="var(--primary)" stroke-width="3"></line>
+                    <line x1="372" y1="420" x2="372" y2="442" stroke="var(--primary)" stroke-width="3"></line>
+                    <text x="325" y="408" text-anchor="middle" class="svg-label">चारपाई (संवत् १९५२)</text>
+                    <text x="325" y="462" text-anchor="middle" class="svg-sublabel" id="svgCotNote">तीसरा घर ठीक सिरहाने पर बना है</text>
+                  </g>
+
+                  <!-- UNDERGROUND: Roots stretching from Neem to Cot & Munni's Cage -->
+                  <g id="svgRootsLayer">
+                    <path d="M 192 365 Q 230 398 272 404" fill="none" stroke="var(--secondary)" stroke-width="2.5"></path>
+                    <path d="M 192 365 Q 160 400 138 418" fill="none" stroke="var(--secondary)" stroke-width="2.5"></path>
+                    <path d="M 192 365 Q 205 415 215 444" fill="none" stroke="var(--secondary)" stroke-width="2"></path>
+                  </g>
+
+                  <!-- UNDERGROUND: Munni's Root Cage beneath Neem (Events 5-7) -->
+                  <g id="svgMunniLayer" class="svg-fade">
+                    <circle cx="142" cy="418" r="24" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 2" id="svgMunniCage"></circle>
+                    <path d="M 134 416 Q 142 408 150 416" fill="none" stroke="var(--error)" stroke-width="2.5" id="svgRedMauli"></path>
+                    <text x="142" y="458" text-anchor="middle" class="svg-sublabel" id="svgMunniLabel">नीम की जड़ों में मुन्नी (१..६)</text>
+                  </g>
+
+                  <!-- Final Diya under Neem (Event 7) -->
+                  <g id="svgPeaceLayer" class="svg-fade">
+                    <circle cx="192" cy="276" r="18" fill="var(--brass-tint)"></circle>
+                    <circle cx="192" cy="276" r="5" fill="var(--positive)"></circle>
+                    <text x="192" y="306" text-anchor="middle" class="svg-sublabel">साझा दीया व सातवीं गिनती (७)</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="map-caption-bar">
+                <p class="map-caption-text" id="mapDynamicCaption">भोला की कोठरी पर तीसरी पुकार से पहले जवाब देने पर ताला गिर गया और सातों घरों के दरवाज़ों पर थाप पड़ने लगी।</p>
+                <div class="step-controls">
+                  <button type="button" class="btn" id="btnPrevBeat" onclick="jumpToBeat(currentBeat - 1)">← पिछला</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(0)" id="dot-0">१</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(1)" id="dot-1">२</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(2)" id="dot-2">३</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(3)" id="dot-3">४</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(4)" id="dot-4">५</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(5)" id="dot-5">६</button>
+                  <button type="button" class="btn-step-dot" onclick="jumpToBeat(6)" id="dot-6">७</button>
+                  <button type="button" class="btn btn-primary" id="btnNextBeat" onclick="jumpToBeat(currentBeat + 1)">अगला →</button>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <!-- SCROLLING STEPS -->
+          <div class="steps" id="stepsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SEVEN HOUSES EXPLORER -->
+    <section class="section-block" id="houses-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">भाग २ · ईंट की दीवार के आर-पार एक ही डर</span>
+          <h2>आठ दिन की चुप्पी बनाम नीम के नीचे साझा सच</h2>
+          <p>आठ दिनों तक हर परिवार ने यह मान लिया कि मुसीबत केवल उसी पर आई है और बदनामी के डर से झूठे बहाने बनाए। किसी घर या कोठरी को चुनें और देखें कि भीतर क्या घट रहा था और बाहर क्या कहा गया।</p>
+        </div>
+
+        <div class="house-selector" id="houseSelector" role="tablist" aria-label="गली के घर चुनें"></div>
+
+        <div class="panel" id="houseDossierPanel" role="tabpanel">
+          <div class="step-meta">
+            <div>
+              <span class="badge badge-brass" id="houseCodeBadge">तीसरा घर</span>
+              <span class="badge" id="houseNightBadge">नौवीं अमावस · रात ०२:१०</span>
+            </div>
+            <span class="coord-label" id="houseResidentsLabel">राघव तिवारी · मीरा · गुड़िया</span>
+          </div>
+          <h3 id="houseTitle" style="font-size: var(--headline-size); margin-bottom: var(--space-xs);">तीसरा घर — जो ठीक सिरहाने पर बना था</h3>
+          <div class="excuse-box" id="houseExcuse">गली वालों से कहा गया बहाना: ...</div>
+
+          <div class="dossier-grid">
+            <div class="dossier-col secret">
+              <h4>जो अकेलेपन में झेला और छिपाया</h4>
+              <p id="houseSecretText" style="margin:0; color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="dossier-col truth">
+              <h4>जब चुप्पी टूटी — अनुष्ठान में भूमिका</h4>
+              <p id="houseTruthText" style="margin:0; color: var(--on-surface-variant);"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scannable Overview Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>स्थान / घर</th>
+                <th>प्रमुख पात्र</th>
+                <th>गुप्त दस्तक (अकेलेपन का भय)</th>
+                <th>समाज के सामने बहाना</th>
+                <th>सामूहिक सत्य व योगदान</th>
+              </tr>
+            </thead>
+            <tbody id="housesSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PATWARI LEDGER & 25-DAY TIMELINE -->
+    <section class="section-block" id="ledger-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">भाग ३ · सौ बरस का ऐतिहासिक साक्ष्य और समय-रेखा</span>
+          <h2>संवत् १९५२ की बही और अमावस से अमावस तक का संघर्ष</h2>
+          <p>मास्टर हरिनारायण शुक्ल के दादा की कैथी लिपि में लिखी पुरानी बही ने साबित किया कि यह कोई भूत-प्रेत का अंधविश्वास नहीं, बल्कि सात अँगूठों द्वारा दबाया गया सौ बरस पुराना अन्याय था।</p>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <!-- Left: Patwari Ledger -->
+          <div class="panel">
+            <div class="step-meta">
+              <span class="badge badge-brass">पटवारी का बस्ता · कैथी लिपि</span>
+              <span class="badge" id="ledgerEraBadge">संवत् १९५२ (मरी का साल)</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">सात अँगूठों का हिसाब</h3>
+
+            <div class="ledger-toggle-bar">
+              <button type="button" class="btn btn-primary" id="btnLedgerPast" onclick="setLedgerMode('past')">सौ बरस पहले (दबाया गया सच)</button>
+              <button type="button" class="btn" id="btnLedgerPresent" onclick="setLedgerMode('present')">सौ बरस बाद (बाएँ हाथ से प्रायश्चित)</button>
+            </div>
+
+            <div class="observation-well" id="ledgerWell">
+              <p id="ledgerPrimaryText" style="margin:0 0 var(--space-sm); font-family: var(--font-headline); font-size: 1.12rem; color: var(--on-surface);"></p>
+              <p id="ledgerSecondaryText" style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);"></p>
+            </div>
+
+            <div class="thumb-grid" id="thumbGrid" aria-label="सात घरों के प्रतीक"></div>
+            <p id="thumbCaption" style="margin:0; font-size: var(--label-size); color: var(--on-surface-variant);"></p>
+          </div>
+
+          <!-- Right: 25-Day Ritual Timeline -->
+          <div class="panel-low">
+            <div class="step-meta">
+              <span class="badge">भोला का संदेश</span>
+              <span class="badge badge-error">अमावस से अमावस तक</span>
+            </div>
+            <h3 style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">पच्चीस दिनों का पहरा और अनुष्ठान</h3>
+            <p style="margin:0 0 var(--space-md); color: var(--on-surface-variant); font-size: 0.96rem;">
+              पंडित रामाशंकर ने स्पष्ट शर्त रखी थी: सातों घरों से एक व्यक्ति आहुति पर बैठेगा, पूर्णाहुति से पहले कोई घेरा नहीं छोड़ेगा, और अपनी माँ की आवाज़ में पुकारे जाने पर भी जवाब नहीं देगा। किसी दिन पर क्लिक करें:
+            </p>
+
+            <div class="ritual-days" id="ritualDays"></div>
+
+            <div class="observation-well" id="ritualDetailBox">
+              <div class="coord-label" id="ritualDayLabel" style="margin-bottom: var(--space-xs);">दिन १</div>
+              <h4 id="ritualDayTitle" style="font-size: 1.15rem; margin-bottom: var(--space-xs); color: var(--primary);"></h4>
+              <p id="ritualDayDesc" style="margin:0; color: var(--on-surface-variant);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE COUNTING SEQUENCE (1 TO 7) -->
+    <section class="section-block" id="counting-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">भाग ४ · कथा की केंद्रीय धड़कन</span>
+          <h2>"सात तक गिन ले, नींद आ जाएगी"</h2>
+          <p>पूरी कथा में १ से ७ तक की गिनती के दो चेहरे हैं—एक तरफ़ अँधेरे में दरवाज़ों पर पड़ती हुई थाप, और दूसरी तरफ़ अपनी डरी हुई बच्ची को सुलाने के लिए एक माँ की लोरी। हर अंक पर क्लिक करके दोनों अर्थ देखें:</p>
+        </div>
+
+        <div class="panel">
+          <div class="count-strip" id="countStrip" role="tablist" aria-label="१ से ७ तक की गिनती"></div>
+
+          <div class="count-display">
+            <div class="observation-well">
+              <span class="badge badge-error" style="margin-bottom: var(--space-sm);">भय और सन्नाटे का रूप</span>
+              <h3 id="countTerrorTitle" style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);"></h3>
+              <p id="countTerrorText" style="margin:0; color: var(--on-surface-variant);"></p>
+            </div>
+            <div class="observation-well">
+              <span class="badge badge-positive" style="margin-bottom: var(--space-sm);">माँ, नीम और स्मृति का रूप</span>
+              <h3 id="countMemoryTitle" style="font-size: var(--subhead-size); margin-bottom: var(--space-xs);"></h3>
+              <p id="countMemoryText" style="margin:0; color: var(--on-surface-variant);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMPLETE UNABRIDGED STORY READER -->
+    <section class="section-block" id="reader-section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="coord-label">भाग ५ · संपूर्ण मूल कथा-संग्रह</span>
+          <h2>तीनों खंड और सातों घटनाएँ — मूल पाठ</h2>
+          <p>यदि आप पूरी कहानी को उसके मूल साहित्यिक प्रवाह में शब्द-दर-शब्द पढ़ना चाहते हैं, तो नीचे किसी भी घटना को खोलकर पढ़ सकते हैं।</p>
+        </div>
+
+        <div class="reader-controls">
+          <button type="button" class="btn btn-primary" onclick="toggleAllChapters(true)">सभी सात घटनाएँ खोलें</button>
+          <button type="button" class="btn" onclick="toggleAllChapters(false)">सभी बंद करें</button>
+        </div>
+
+        <div id="chaptersContainer"></div>
+      </div>
+    </section>
+
+    <!-- CLOSING REFLECTION -->
+    <section class="section-block" id="epilogue-section" style="border-bottom: none;">
+      <div class="wrap">
+        <article class="closing-panel">
+          <span class="coord-label">जाते-जाते, आपसे एक बात</span>
+          <h2>चुप रहने के बजाय अपनों से कहिए</h2>
+          <p>
+            कहानी ख़त्म हो गई है। आप फ़ोन रखेंगे, बत्ती बुझाएँगे और रज़ाई ओढ़कर लेट जाएँगे। कमरे में सन्नाटा होगा, बस घड़ी की टिक-टिक। तब एक बार ध्यान से सुनिएगा कि वह टिक-टिक चल रही है या रुक गई है। और अगर आपके पलंग के नीचे से बहुत धीमी आवाज़ आए, "एक... दो... तीन...", तो नीचे झाँकने से पहले सोच लीजिएगा कि आप जिस ज़मीन पर इतने चैन से सोते हैं, वहाँ आपसे पहले कौन सोता था।
+          </p>
+          <p>
+            क्या आपको कभी लगा है कि आपके साथ भी कुछ ऐसा हुआ हो, जो इस कहानी से मिलता-जुलता हो? आधी रात को सीने पर कोई भार, किसी अपने की आवाज़ जबकि वह घर पर था ही नहीं, या यह एहसास कि अँधेरे में कोई आपको देख रहा है? सावधान रहिए। सुनसान खंडहरों में रोमांच के लिए न जाएँ, अनजान व्यक्ति की दी हुई चीज़ न खाएँ-पिएँ, और किसी के बहकावे में कोई टोना-टोटका न आज़माएँ।
+          </p>
+          <p>
+            हम आपको डराना नहीं चाहते। बस समझदार बनिए और सुरक्षित रहिए। और अगर कभी कोई डर या परेशानी सताए, तो उसे नीम वाली गली की तरह भीतर दबाकर मत रखिए। अपनों से कहिए, और बार-बार ऐसा हो तो डॉक्टर से भी ज़रूर मिलिए।
+          </p>
+          <div class="final-whisper">
+            शुभ रात्रि। और हाँ... अगर आज रात कोई आपको आपके ही घरवाले की आवाज़ में पुकारे, तो तीसरी पुकार से पहले जवाब मत दीजिएगा।
+          </div>
+        </article>
+
+        <footer class="footer-note">
+          <span>स्रोत: "नीम वाली गली — पहला, दूसरा एवं तीसरा खंड"</span>
+          <span>सभी सात घटनाएँ, पात्र व ऐतिहासिक बही मूल पाठ पर आधारित हैं।</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ═══ DATA: 7 SCROLLYTELLING BEATS ═══════════════════════════════════════════
+    const BEATS = [
+      {
+        badge: `घटना १ / ७`,
+        time: `पूस की रात ०२:१५ · कोहरा`,
+        countBadge: `गिनती: १ से ७ पर थाप`,
+        title: `तीसरी दस्तक — कोठरी का ताला और सात दरवाज़े`,
+        body1: `पूस की जमा देने वाली रात में गली का इकलौता बल्ब कोहरे में टिमटिमा रहा था। भोला चौकीदार ने अपनी दिवंगत पत्नी फूलमती की आवाज़ सुनकर माँ की सीख भुला दी और तीसरी पुकार से पहले ही जवाब दे दिया—"फूलो? तू है?" ताला झनझनाकर गिर पड़ा और छत की कड़ी से कोई उलटा चिपका दिखा।`,
+        body2: `अगली रात गली में कोई धीमे-धीमे गिनने लगा—"एक... दो... तीन... सात।" इमरान और कविता के दरवाज़े पर गीली हथेली के निशान उभरे और सातवीं थाप राघव के दरवाज़े पर पड़ी। बाहर से ठीक राघव की ही आवाज़ आई—"मीरा, दरवाज़ा खोलो, मैं बाहर रह गया हूँ।"`,
+        quote: `"जब पति उसका मुँह दबाए उसके पास खड़ा था, तो मीरा की आँखों में यह सवाल क्यों था कि इन दोनों में से असली राघव कौन है?"`,
+        caption: `भोला की कोठरी पर ताला गिरा, और अदृश्य हथेली ने १ से ७ घरों के दरवाज़ों पर दस्तक दी।`,
+        highlights: [`bhola`, `3`, `6`, `7`],
+        danger: [`bhola`, `3`],
+        peace: [],
+        showTrail: true,
+        showCrack: false,
+        showRitual: false,
+        showDiyas: false,
+        showMunni: false,
+        showPeace: false,
+        cotNote: `तीसरे घर की नींव में कुछ दफ़न है (सावित्री चाची की बात)`
+      },
+      {
+        badge: `घटना २ / ७`,
+        time: `आठ दिन की चुप्पी · नौवीं अमावस`,
+        countBadge: `रात ०२:१० · घड़ी रुकी`,
+        title: `सीने पर बैठने वाली — सात घरों का एक जैसा झूठ`,
+        body1: `सुबह दरवाज़े के बाहर छोटे, नंगे पैरों के निशान थे जिनकी एड़ियाँ आगे और उँगलियाँ पीछे थीं। अगले आठ दिन हर घर ने अपनी-अपनी इज़्ज़त बचाने को चुप्पी साध ली—किसी ने सिंदूर को चींटियों का उपाय बताया तो किसी ने सीलन का बहाना किया। गुड़िया ईंटों की दरार में "नीचे वाली अम्मा" को रोटी खिलाने लगी और मीरा की सिलाई मशीन ने खुद-ब-खुद कपड़े पर "हटो" सी दिया।`,
+        body2: `नौवीं अमावस की रात २:१० बजे घड़ी रुकी। राघव के पलंग के नीचे से साढ़े छह फ़ुट लंबी धँसी हुई आकृति उठी और उसके सीने पर आ बैठी। उसने मुँह के मोटे काले धागे के टाँके खींचे और कहा—"मेरी चारपाई पर सात घर सोते हैं।" सुबह गुड़िया पलंग से गायब थी—उसका लाल रिबन फ़र्श की दरार में नीचे खिंचता जा रहा था।`,
+        quote: `"अगली अमावस तक मेरी जगह खाली करो। नहीं तो हर घर से एक को अपने साथ नीचे सुलाऊँगी। और पहला घर मैंने चुन लिया है।"`,
+        caption: `नौवीं अमावस को सातों घरों के दरवाज़े एक साथ खुले—सबके होंठों पर काली मिट्टी थी और गुड़िया फ़र्श के नीचे जा चुकी थी।`,
+        highlights: [`1`, `2`, `3`, `4`, `5`, `6`, `7`],
+        danger: [`3`],
+        peace: [],
+        showTrail: true,
+        showCrack: true,
+        showRitual: false,
+        showDiyas: false,
+        showMunni: false,
+        showPeace: false,
+        cotNote: `फ़र्श की दरार से गुड़िया का लाल रिबन नीचे खिंच रहा है`
+      },
+      {
+        badge: `घटना ३ / ७`,
+        time: `२५ दिनों का अनुष्ठान · भूमि-शांति`,
+        countBadge: `गुड़िया की गिनती: १... २५`,
+        title: `फ़र्श के नीचे — एक कमरे में एकजुट हुई गली`,
+        body1: `इमरान लोहे की सब्बल लाया, मास्टर शुक्ल ने धोती खोंसकर मिट्टी हटाई और अम्मी ने आयतें पढ़ते हुए मीरा का लहूलुहान हाथ बाँधा। तीन हाथ नीचे पेड़ की जड़ों से बुनी काली चारपाई पर गुड़िया मिली—जीवित, पर बर्फ़ जैसी ठंडी। उधर भोला ने दम तोड़ने से पहले कहलवाया कि अमावस से अमावस तक का ही समय है।`,
+        body2: `चाची गाँव से पंडित रामाशंकर और चेला मोहन को ले आईं। पच्चीस दिन सातों परिवार मास्टर जी के आँगन में एक साथ सोए। गली छोड़कर बस से भागने की कोशिश करने पर कविता और उसका पति तीन घंटे बाद भी सुबह सात बजे उसी नीम के नीचे उतरे। ग्यारहवीं रात मास्टर जी की बाँह टूटी और सत्रहवें दिन पंडित जी की तीन उँगलियाँ पीछे मुड़कर टूट गईं।`,
+        quote: `"जिसकी नींद तुमने सौ बरस ख़राब की, अब उसका बिस्तर भी फूँकोगे? उसे उसकी जगह लौटानी है और क्षमा माँगनी है।"`,
+        caption: `तीसरे घर का फ़र्श खुलने पर जड़ों से बुनी चारपाई मिली, और सातों परिवार नीम के नीचे हवन की तैयारी में जुड़ गए।`,
+        highlights: [`1`, `2`, `3`, `6`, `7`],
+        danger: [`1`, `3`],
+        peace: [],
+        showTrail: false,
+        showCrack: true,
+        showRitual: true,
+        showDiyas: false,
+        showMunni: false,
+        showPeace: false,
+        cotNote: `तीन हाथ नीचे पेड़ की महीन जड़ों से बुनी चारपाई`
+      },
+      {
+        badge: `घटना ४ / ७`,
+        time: `अमावस की रात ११:०० से ०२:००`,
+        countBadge: `दूसरा कौन था?`,
+        title: `पूर्णाहुति — सात देहरियों के दीये और अधूरा पिंड`,
+        body1: `नीम के नीचे चूने के चौड़े घेरे में सातों घरों के प्रतिनिधि बैठे—मास्टर शुक्ल, सावित्री चाची, राघव, चूड़ियाँ पहने कविता, इमरान की जगह तस्बीह थामे अम्मी और अन्य पड़ोसी। रात बारह बजे सातों देहरियों के दीये बुझ गए और कोहरा घेरे को घेरकर अपने प्रियजनों की आवाज़ में पुकारने लगा। कोई नहीं बोला।`,
+        body2: `दो बजे राघव मौली थामे अपने कमरे में पिंड देने गया, जहाँ पलंग पर वही ख़ुद लेटा मिला! गुड़िया की रिबन वाली आवाज़ पहचानकर असली राघव ने गड्ढे में पिंड रखा और स्वाहा गूँज उठा। पर राख में बैठी उस स्त्री ने कहा—"आग तूने पूरी कर दी। मैं बँध गई। पर पिंड एक दिया। उस चारपाई पर हम दो लेटे थे।" और तब गुड़िया उसकी गोद में सिर रखे लेटी थी।`,
+        quote: `"पंडित, आग तूने पूरी कर दी। मैं बँध गई। पर पिंड एक दिया। उस चारपाई पर हम दो लेटे थे।"`,
+        caption: `चूने का घेरा और सात दीये। अनुष्ठान ने उस स्त्री को बाँध तो दिया, पर उसकी गोद में दूसरे का हिसाब अब भी बाक़ी था।`,
+        highlights: [`1`, `2`, `3`, `4`, `5`, `6`, `7`],
+        danger: [`3`],
+        peace: [],
+        showTrail: false,
+        showCrack: true,
+        showRitual: true,
+        showDiyas: true,
+        showMunni: false,
+        showPeace: false,
+        cotNote: `पिंड एक मिला — चारपाई पर दो जन लेटे थे`
+      },
+      {
+        badge: `घटना ५ / ७`,
+        time: `भोर से तीन घंटे पहले`,
+        countBadge: `संवत् १९५२ · नाम: जानकी व मुन्नी`,
+        title: `दूसरा कौन था — पटवारी की बही और अम्मी का प्रश्न`,
+        body1: `जब पंडित जी का तंत्र असहाय हो गया, तब कविता ने सोचा—"जो अकेला होता है, वह घर के हर कोने में किसी को खोजता है।" मास्टर शुक्ल ने अपनी दुछत्ती से दादा का पटवारी बस्ता निकाला। कैथी में लिखा था: "संवत् १९५२, मरी का साल। मुसम्मात जानकी, बेवा, मय एक लड़की। ज़मीन लावारिस, सात आदमियों में बराबर बाँटी गई।" उनमें एक नाम मास्टर जी के परदादा का था।`,
+        body2: `मास्टर जी ने घेरे के पास बैठकर उसका नाम लिया—"जानकी।" सौ बरस में पहली बार नाम सुनकर वह विकराल रूप में उठी और मास्टर जी को हवा में उठा लिया। तभी अम्मी उठीं, दुपट्टा ठीक किया और बस इतना पूछा—"बहन, तेरी लड़की का क्या नाम था?" क्रोध पिघल गया; थकी हुई आवाज़ में उत्तर आया—"मुन्नी।"`,
+        quote: `"सौ बरस में किसी ने मेरा नाम नहीं लिया। और लिया तो उसके ख़ून ने।"`,
+        caption: `पटवारी की बही से जानकी का नाम मिला और अम्मी की करुणा से उसकी खोई हुई बेटी 'मुन्नी' का नाम सामने आया।`,
+        highlights: [`1`, `6`, `7`],
+        danger: [],
+        peace: [`6`, `7`],
+        showTrail: false,
+        showCrack: false,
+        showRitual: true,
+        showDiyas: true,
+        showMunni: true,
+        showPeace: false,
+        cotNote: `बही में ७ अँगूठों के निशान और जानकी-मुन्नी का नाम`
+      },
+      {
+        badge: `घटना ६ / ७`,
+        time: `सौ बरस पहले की स्मृति`,
+        countBadge: `मुन्नी छह पर अटक गई`,
+        title: `सात तक गिन ले — जानकी दाई और अधूरी लोरी`,
+        body1: `जानकी ने मुँह से नहीं कहा—उसने राघव को अपनी आँखों से वह रात जीने को दे दी। वह गाँव की दाई थी; उसकी कोठरी के आगे मुन्नी का रोपा हुआ छोटा नीम था। मरी के साल में जानकी बीमारों की सेवा करती, पर लोगों ने उलटा समझ लिया कि जहाँ वह जाती है, मौत जाती है। सात लोगों ने गुड़-दूध पिलाया, सूजे और काले धागे से उसका मुँह सी दिया और चारपाई समेत गड्ढे में उतार दिया।`,
+        body2: `दूसरी टोकरी मिट्टी पर मुन्नी जाग गई। वह रोई नहीं—वह डर में गिनती करती थी। "एक... दो..." तीन पर वह गड्ढे से निकलकर अपने नीम की तरफ़ भागी। पीछे फावड़ा लेकर दौड़े आदमी की आहट के बीच जानकी को केवल दूर होती गिनती सुनाई दी—"चार... पाँच... छह..." सात कभी नहीं आया। उधर वर्तमान में मीरा ने घेरे में क़दम रखकर वादा किया—"मैं तेरी मुन्नी को ढूँढ़ूँगी, न मिली तो उसकी जगह लेटूँगी।"`,
+        quote: `"तुम सब अपने बच्चों को सुलाकर सोते हो। मेरी वाली सोई कि नहीं, मुझे नहीं पता।"`,
+        caption: `सौ बरस पहले मुन्नी भागकर अपने लगाए नीम के पौधे से लिपट गई थी और छह गिनने के बाद सन्नाटा छा गया था।`,
+        highlights: [`3`],
+        danger: [`3`],
+        peace: [],
+        showTrail: false,
+        showCrack: false,
+        showRitual: true,
+        showDiyas: true,
+        showMunni: true,
+        showPeace: false,
+        cotNote: `जानकी दाई के कान सौ बरस से "सात" सुनने को तरसते रहे`
+      },
+      {
+        badge: `घटना ७ / ७`,
+        time: `भोर की पहली लाली · एक बरस बाद`,
+        countBadge: `पूर्ण गिनती: ७ · मुक्ति`,
+        title: `सातवीं गिनती — जड़ों का पिंजरा और नीम के नीचे दीया`,
+        body1: `राघव को याद आया कि इमरान ने छठी रात नीम के नीचे ही खोदा था। सातों घरों के लोग एक साथ गड्ढा खोदने लगे। जब पूर्वजों की परछाइयाँ रोकने आईं, तो मास्टर शुक्ल ने सातों नाम ऊँचे स्वर में पढ़कर अतीत का सच स्वीकार किया। चार हाथ नीचे जड़ों ने घड़े जैसा पिंजरा बना रखा था, जिसके भीतर लाल मौली के साथ मुन्नी की नन्ही अस्थियाँ सुरक्षित थीं—नीम ने सौ बरस उसे अपनी बाँहों में सँभाले रखा था।`,
+        body2: `गड्ढे से आवाज़ छह पर अटक रही थी। पंडित जी के मना करने पर भी राघव ने अपनी हथेली से चूने का घेरा मिटा दिया और कहा—"जाओ, उसे सात सुनाओ।" जानकी ने गुड़िया राघव को सौंपी और गड्ढे में उतरकर मुन्नी के पास करवट लेट गई। "सात," उसने कहा—और दूर पेड़ पर कौआ बोला। सालभर बाद भी नीम के नीचे एक दीया जलता है और अब गली में कोई डर भीतर नहीं दबाया जाता।`,
+        quote: `"उसने मीरा की ओर देखकर हल्का-सा सिर हिलाया, जैसे एक माँ दूसरी माँ से कहती है कि अब मैं चलती हूँ।"`,
+        caption: `चूने का घेरा मिटा, सातवीं गिनती पूरी हुई और नीम के नीचे का टुकड़ा सदा के लिए जानकी व मुन्नी के नाम कर दिया गया।`,
+        highlights: [`1`, `2`, `3`, `4`, `5`, `6`, `7`],
+        danger: [],
+        peace: [`1`, `2`, `3`, `4`, `5`, `6`, `7`],
+        showTrail: false,
+        showCrack: false,
+        showRitual: false,
+        showDiyas: true,
+        showMunni: true,
+        showPeace: true,
+        cotNote: `सातवीं गिनती पूरी — माँ और बेटी की शांति`
+      }
+    ];
+
+    // ═══ DATA: SEVEN HOUSES DOSSIER ═════════════════════════════════════════════
+    const HOUSES = [
+      {
+        id: `h3`,
+        code: `तीसरा घर`,
+        shortName: `राघव · मीरा`,
+        night: `नौवीं अमावस · रात ०२:१०`,
+        residents: `राघव तिवारी (बैंक क्लर्क), मीरा, गुड़िया (७ वर्ष)`,
+        title: `तीसरा घर — जो ठीक चारपाई के सिरहाने पर बना था`,
+        excuse: `गली वालों से बहाना: "बच्चे जो सुनते हैं, वही चित्र बनाते हैं" और "यह थकान या वहम है—कल को लड़की की शादी में लोग बात बनाएँगे।"`,
+        secret: `गुड़िया ने घर के नक्शे के नीचे काली आकृति बनाई और फ़र्श की दरार में रोटी खिलाई ("नीचे वाली अम्मा")। मीरा की सिलाई मशीन बिना पैर रखे चली और कपड़े पर "हटो" सिया गया। नौवीं रात जानकी ने राघव के सीने पर बैठकर उसकी यादें (माँ का चेहरा, गुड़िया का जन्म) खींच लीं और गुड़िया को फ़र्श के नीचे खींच ले गई।`,
+        truth: `इमरान के साथ फ़र्श तोड़कर गुड़िया को निकाला। पूर्णाहुति में राघव ने कमरे में लेटे दूसरे 'राघव' का सामना कर पिंडदान किया। मीरा ने मुन्नी को ढूँढ़ने का वचन दिया और अंत में राघव ने चूने का घेरा मिटाकर जानकी को उसकी बेटी से मिलाया।`
+      },
+      {
+        id: `h1`,
+        code: `पहला घर`,
+        shortName: `मास्टर शुक्ल`,
+        night: `तीसरी और ग्यारहवीं रात`,
+        residents: `रिटायर्ड मास्टर हरिनारायण शुक्ल व पत्नी`,
+        title: `पहला घर — तर्क के भीतर छिपा पैतृक अपराध`,
+        excuse: `गली वालों से बहाना: "धुएँ से दिमाग़ पर असर होता है, विज्ञान में कारण दिया है" और कंधे के भार के बाद—"गर्दन अकड़ गई है, तकिया बदलना पड़ेगा।"`,
+        secret: `तीसरी रात बाईस बरस पहले गुज़री माँ की आवाज़ ने बत्ती बुझाने को कहा। मास्टर जी ने तर्क बनाए रखने को पहाड़े पढ़े, पर सत्रह के पहाड़े पर दीवार में दूसरी परछाईं उनके कंधों पर पालथी मारे बैठी दिखी। ग्यारहवीं रात पहरे में वे दीवार पर ऊपर खींच दिए गए और दाईं बाँह दो जगह से टूट गई।`,
+        truth: `अस्पताल से लौटकर उन्होंने स्वीकार किया कि "विज्ञान में इसका कोई कारण नहीं है।" अपनी दुछत्ती से परदादा (पटवारी) की संवत् १९५२ की बही निकालकर सातों नाम पढ़े और अंत में बाएँ हाथ से लिखकर ज़मीन जानकी और मुन्नी के नाम वापस दर्ज की।`
+      },
+      {
+        id: `h2`,
+        code: `दूसरा घर`,
+        shortName: `सावित्री चाची`,
+        night: `सातवीं रात`,
+        residents: `सावित्री चाची (विधवा, ११ बरस से अकेली)`,
+        title: `दूसरा घर — अधूरी यादों और नींव के रहस्य की गवाह`,
+        excuse: `गली वालों से बहाना: तुलसी के चारों ओर सिंदूर की रेखा खींचकर कहा "चींटियाँ बहुत हो गई हैं" और पट्टी बँधी उँगलियों पर कहा "सब्ज़ी काटते में कट गया।"`,
+        secret: `ग्यारह बरस में उन्होंने कभी पलंग की दाईं तरफ़ करवट नहीं ली थी। सातवीं रात वह जगह धँसी और पति की तंबाकू व सरसों के तेल की महक आई। पीछे हाथ बढ़ाया तो उँगलियाँ गीली ठंडी मिट्टी में धँस गईं और किसी ने मुँह में पकड़कर दाँतों से काट लीं।`,
+        truth: `इन्होंने ही सबसे पहले नींव खोदते समय चारपाई के पाये निकलने और ठेकेदार की मौत का सच बताया था। अपने मायके के गाँव से पंडित रामाशंकर को लिवा लाईं और हवन में जली उँगलियाँ आग के पास रखकर भी घेरा नहीं छोड़ा।`
+      },
+      {
+        id: `h6`,
+        code: `सामने का घर`,
+        shortName: `इमरान व अम्मी`,
+        night: `छठी रात · ०२:१० बजे`,
+        residents: `इमरान (बिजली वाला) और उसकी अम्मी`,
+        title: `छठा घर — कैमरे का सच और मजहब से बड़ी पड़ोसियत`,
+        excuse: `गली वालों से बहाना: दरवाज़े पर गीली हथेली का निशान पोंछते हुए कहा "सीलन है" और अम्मी से कहा "कैमरा ख़राब निकला।" उधर अम्मी ने मौलवी बुलाने की बात टालने पर चुप्पी साध ली।`,
+        secret: `अम्मी ने देखा कि उनकी जानमाज़ के नीचे से कोई साँस ले रहा था। इमरान ने बदमाश पकड़ने को दुकान का कैमरा लगाया, तो रिकॉर्डिंग में ख़ुद को रात २:१० पर नंगे पाँव नीम के नीचे ४५ मिनट ज़मीन खोदते और अजनबी मुस्कान मुस्कुराते पाया। नाखूनों में काली मिट्टी भरी थी।`,
+        truth: `संकट खुलते ही इमरान सबसे पहले सब्बल लेकर राघव के फ़र्श पर पहुँचा, दूसरे क़स्बे से नई हवन-सामग्री लाया और मोहन को संभाला। अम्मी ने तस्बीह लेकर घेरे में आसन जमाया और उनके ही एक स्नेहभरे सवाल ("बहन, तेरी लड़की का क्या नाम था?") ने जानकी का सौ बरस का क्रोध तोड़ दिया।`
+      },
+      {
+        id: `h7`,
+        code: `कोने वाला घर`,
+        shortName: `कविता व पति`,
+        night: `पाँचवीं रात व पाँचवाँ दिन`,
+        residents: `कविता (महीना भर पहले ब्याही नई बहू) व उसका पति`,
+        title: `कोने वाला घर — चूड़ियों की खनक और अकेलेपन की पहचान`,
+        excuse: `गली वालों से बहाना: आधी रात आँगन से चूड़ियों की आवाज़ आने पर सारी चूड़ियाँ उतार दीं और झूठा थाली-प्रकरण छिपाकर पति से कहा "मायके जाना है।"`,
+        secret: `पाँचवीं रात कारख़ाने गया पति समय से पहले लौटता दिखा और खाना खाता रहा, जबकि रोटियाँ कम नहीं हुईं। असली पति के फ़ोन से सच खुला—थाली में गीली मिट्टी के गोले थे और किसी ने नीचे से उसका आँचल पकड़ रखा था। पाँचवें दिन बस से भागने पर भी तीन घंटे बाद सुबह ७ बजे दोनों नीम के सामने उतरे।`,
+        truth: `पूर्णाहुति के दिन कविता ने अपनी सारी चूड़ियाँ वापस पहन लीं। जब सब रास्ता भूल गए थे, तब उसी ने अकेलेपन की पीड़ा पहचानकर निर्णायक रास्ता सुझाया—"अगर हम उस दूसरे को ढूँढ़ दें?"`
+      },
+      {
+        id: `h4`,
+        code: `चौथा व पाँचवाँ घर`,
+        shortName: `शेष दो पड़ोसी`,
+        night: `पहली और नौवीं रात`,
+        residents: `गली के शेष दो परिवार (सातों देहरियों का हिस्सा)`,
+        title: `चौथा व पाँचवाँ घर — पूरी गली पर फैला एक ही साया`,
+        excuse: `गली वालों से बहाना: आठ दिन तक अन्य घरों की तरह दरवाज़ों के भीतर ही डर और उलझन को दबाए रखा ताकि मोहल्ले में कोई बात न खुले।`,
+        secret: `पहली रात गिनती की थाप ("चार... पाँच...") इन दरवाज़ों पर भी पड़ी थी। नौवीं अमावस की रात जब सातों घरों के दरवाज़े एक साथ खुले, तो हर घर की तरह इन घरों के सदस्यों के होंठों पर भी काली मिट्टी और कॉलर के भीतर राख के पंजों के निशान थे।`,
+        truth: `अगली सुबह नीम के नीचे सभी सात परिवारों ने पहली बार कुछ नहीं छिपाया। पच्चीस दिन मास्टर जी के आँगन में साझा पहरा दिया और पूर्णाहुति के दिन अपने-अपने घर की देहरी पर दीया जलाकर घेरे में आहुति दी।`
+      },
+      {
+        id: `bhola`,
+        code: `गली का छोर`,
+        shortName: `भोला चौकीदार`,
+        night: `पहली रात ०२:१५ · और मृत्यु`,
+        residents: `भोला चौकीदार (पत्नी फूलमती चार बरस पहले गुज़रीं)`,
+        title: `भोला की कोठरी — जहाँ तीसरी दस्तक से पहले जवाब दिया गया`,
+        excuse: `गली वालों की उपेक्षा: लोगों ने कहा "बूढ़े को ठंड लग गई है" और दोपहर होते-होते गली ने उसे भुला दिया।`,
+        secret: `पूस की रात २:१५ बजे चार बरस पहले गुज़री फूलमती की आवाज़ कोठरी के बंद ताले के भीतर से आई। अकेलेपन में भोला ने तीसरी पुकार से पहले ही कह दिया—"फूलो? तू है?" ताला झनझनाकर गिरा और छत की कड़ी से मकड़ी की तरह उलटी चिपकी, बिना पुतली की सफ़ेद आँखों वाली आकृति दिखी। छाती पर पंजों के निशान धँसते गए।`,
+        truth: `गाँव में जाकर भी चारपाई पर नहीं लेटा ("चारपाई उसकी है")। राघव को असली सूत्र दिया कि तीसरा घर उसके सिरहाने पर बना है और मरने से पहले ठीक २:१५ बजे गली वालों के लिए चेतावनी छोड़ी कि केवल अमावस से अमावस तक का समय है।`
+      }
+    ];
+
+    // ═══ DATA: PATWARI LEDGER & 25-DAY RITUAL ═══════════════════════════════════
+    const LEDGER_MODES = {
+      past: {
+        era: `संवत् १९५२ (मरी का साल)`,
+        primary: `"गाँव के बाहर की ज़मीन, मुसम्मात जानकी, बेवा, मय एक लड़की। नीचे दूसरे हाथ की लिखावट है। जानकी और उसकी लड़की मरी में गुज़रीं। ज़मीन लावारिस। सात आदमियों में बराबर बाँटी गई।"`,
+        secondary: `बही के आख़िरी पन्ने पर सात अँगूठों के निशान थे—जिनमें एक नाम मास्टर हरिनारायण शुक्ल के परदादा का था। शाप के डर से उन सातों ने सोती हुई माँ का मुँह सूजे और काले धागे से सीकर चारपाई समेत मिट्टी में दबा दिया था।`,
+        caption: `अतीत के ७ अँगूठे: सौ बरस पहले सात लोगों ने ज़मीन बाँटकर जानकी और मुन्नी की आवाज़ दबाई थी।`
+      },
+      present: {
+        era: `सौ बरस बाद (बाएँ हाथ से प्रायश्चित)`,
+        primary: `"नाक तो कट चुकी, बाबा। उसी दिन कट गई थी। हमें आज पता चला है।" — मास्टर शुक्ल ने सातों नाम ऊँचे स्वर में पढ़े और बही के उसी पन्ने पर बाएँ हाथ से टेढ़े अक्षरों में लिखा: "जानकी दाई और उसकी बेटी मुन्नी की ज़मीन।"`,
+        secondary: `जहाँ सौ बरस पहले सात लोगों ने मिट्टी डाली थी, वहीं सौ बरस बाद नीम वाली गली के सातों घरों ने मिलकर मिट्टी खोदी। नीम के नीचे का वह टुकड़ा फिर कभी पक्का नहीं किया गया और वहाँ हर शाम सातों घर बारी-बारी से दीया जलाते हैं।`,
+        caption: `वर्तमान के ७ घर: सातों परिवारों ने अपना डर और शर्म छोड़कर एक साथ सत्य स्वीकारा और भूमि लौटाई।`
+      }
+    };
+
+    const RITUAL_DAYS = [
+      {
+        day: `दिन १`,
+        title: `फ़र्श के नीचे से गुड़िया की वापसी व भोला का संदेश`,
+        desc: `इमरान की सब्बल से राघव के कमरे का फ़र्श टूटा। तीन हाथ नीचे जड़ों से बुनी काली चारपाई से गुड़िया मिली। उसी सुबह भोला के भतीजे ने खबर दी कि रात २:१५ बजे चाचा गुज़र गए और कह गए—"अमावस से अमावस तक का समय है, उसके बाद वह पूछेगी नहीं।"`
+      },
+      {
+        day: `दिन ३`,
+        title: `पंडित रामाशंकर का आगमन और तीन शर्तें`,
+        desc: `सावित्री चाची के मायके से आए पंडित जी ने चारपाई देखकर बताया कि इस पर लेटे-लेटे ही किसी को मिट्टी दी गई थी। उन्होंने भूमि-शांति के लिए तीन नियम रखे: हर घर से एक आहुति देगा, पूर्णाहुति से पहले घेरा नहीं छूटेगा, और किसी पुकार का जवाब नहीं दिया जाएगा।`
+      },
+      {
+        day: `दिन ५`,
+        title: `कविता की अधूरी पलायन-यात्रा`,
+        desc: `शहर छोड़ने के इरादे से कविता और उसका पति सुबह ७ बजे बस में चढ़े। तीन घंटे खेत, पुल और दो क़स्बे पार करने के बाद जब कंडक्टर ने आख़िरी अड्डे पर उतारा, तो सामने वही नीम का पेड़ खड़ा था और घड़ी में सुबह के सात ही बज रहे थे।`
+      },
+      {
+        day: `दिन ११`,
+        title: `मास्टर शुक्ल का पहरा और टूटी बाँह`,
+        desc: `लालटेन के पास अख़बार पढ़ते समय किसी ने मास्टर जी का टखना पकड़कर पूरे आँगन में घसीटा और वे दीवार पर सीधे ऊपर मुंडेर तक खिंचते चले गए। दाईं बाँह दो जगह से टूटने के बाद भी उन्होंने पूछा कि क्या बाएँ हाथ से आहुति दी जा सकती है।`
+      },
+      {
+        day: `दिन १७`,
+        title: `भोजपत्र पर नाम और तीन टूटी उँगलियाँ`,
+        desc: `सातों घरों के मुखियाओं के नाम लिखते समय क़लम अपने आप मुड़ी और पंडित जी की तीन उँगलियाँ सूखी लकड़ी की तरह पीछे मुड़कर टूट गईं। कोने में बैठी गुड़िया साथ-साथ गिनती रही, पर पंडित जी ने मंत्र नहीं रोका और मोहन से बाक़ी नाम लिखवाए।`
+      },
+      {
+        day: `दिन २५`,
+        title: `सामग्री में कीड़े और मोहन के भीतर आवाज़`,
+        desc: `गुड़िया ने मुस्कुराकर कहा—"पच्चीस। कल तुम आग जलाओगे, पंडित। मैं भी अपनी जलाऊँगी।" उसी रात पाँच सेर घी, तिल और जौ में कीड़े पड़ गए और सोते हुए मोहन के मुँह से बूढ़ी औरत ने पूछा—"मेरे लिए तूने क्या बचाया है?" इमरान दूसरे क़स्बे से नई सामग्री ले आया।`
+      },
+      {
+        day: `अमावस की रात`,
+        title: `११:०० से भोर: पूर्णाहुति, बही का सच और सातवीं गिनती`,
+        desc: `सात देहरियों के दीये १२ बजे बुझे; कोहरा अपनों की आवाज़ में पुकारने लगा। मोहन ने जलती समिधा से पंडित का हाथ जलाया। राघव ने पिंडदान किया, कविता व अम्मी के संकेत से मुन्नी का नाम व नीम की जड़ों से अस्थियाँ मिलीं, और राघव द्वारा घेरा मिटाने पर जानकी ने 'सात' कहकर शांति पाई।`
+      }
+    ];
+
+    // ═══ DATA: COUNTING 1 TO 7 ═══════════════════════════════════════════════════
+    const COUNTS = [
+      {
+        digit: `१`, word: `एक`,
+        terrorTitle: `पहला घर और पहली थाप`,
+        terrorText: `भोला की चारपाई से लेकर मास्टर हरिनारायण शुक्ल के पहले घर के दरवाज़े पर पहली गिनती और गीली हथेली का पहला निशान।`,
+        memoryTitle: `नीम के नीचे उठी पहली उँगली`,
+        memoryText: `जब गुड़िया को जड़ों से बाहर निकाला गया, तो उसने माँ को देखकर धीरे से कहा—"एक।" यहीं से पच्चीस दिनों की उलटी गिनती शुरू हुई।`
+      },
+      {
+        digit: `२`, word: `दो`,
+        terrorTitle: `सावित्री चाची की देहरी और दूसरी दस्तक`,
+        terrorText: `भोला के कपाट पर दूसरी दस्तक और गली के दूसरे घर पर थाप। यहीं तक आते-आते गली का हर परिवार अकेलेपन के डर में सिमट रहा था।`,
+        memoryTitle: `दूसरी टोकरी मिट्टी पर टूटी नींद`,
+        memoryText: `संवत् १९५२ की रात जब दूसरी टोकरी मिट्टी चारपाई पर गिरी, तो सात साल की मुन्नी जाग गई। उसने रोने के बजाय अपनी उँगलियाँ खोलीं—"एक... दो..."`
+      },
+      {
+        digit: `३`, word: `तीन`,
+        terrorTitle: `तीसरा घर — ठीक सिरहाने पर`,
+        terrorText: `"रात में कोई अपना पुकारे, तो तीसरी पुकार से पहले जवाब मत देना।" भोला ने यही सीख तोड़ी—और राघव का तीसरा घर ठीक जानकी की चारपाई के सिरहाने पर बना था।`,
+        memoryTitle: `तीन पर गड्ढे से बाहर आई मुन्नी`,
+        memoryText: `तीसरी गिनती पर नन्ही मुन्नी ने हिम्मत जुटाई और गड्ढे की दीवार पकड़कर ऊपर चढ़ गई, ताकि अपने रोपे हुए नीम के पौधे की ओर भाग सके।`
+      },
+      {
+        digit: `४`, word: `चार`,
+        terrorTitle: `चार बरस का अकेलापन और चार पाये`,
+        terrorText: `फूलमती को गए चार बरस हुए थे; चौथे घर पर दस्तक पड़ी थी; और नींव में चारपाई के चार सीधे गड़े पाये दबे थे।`,
+        memoryTitle: `भागते हुए नंगे पैरों की चौथी गिनती`,
+        memoryText: `पीछे फावड़ा लेकर दौड़ते आदमी की आहट के बीच जानकी को मिट्टी में दबते-दबते केवल दूर भागती हुई बेटी की आवाज़ सुनाई दी—"चार..."`
+      },
+      {
+        digit: `५`, word: `पाँच`,
+        terrorTitle: `पाँचवीं रात और पाँच उँगलियों के निशान`,
+        terrorText: `पाँचवीं रात कविता के घर झूठे पति का छल हुआ; राघव के घर गूँथे आटे पर पाँच उँगलियों के गड्ढे मिले; और पाँचवें दिन कविता की बस नीम पर लौट आई।`,
+        memoryTitle: `जहाँ मुन्नी की गिनती अक्सर रुकती थी`,
+        memoryText: `सामान्य रातों में मुन्नी पाँच पर अटक जाती थी, और तब जानकी छह कहती थीं। कहानी के अंत में भी गुड़िया पाँच गिनती तक आते-आते गहरी पलकें झुका लेती है।`
+      },
+      {
+        digit: `६`, word: `छह`,
+        terrorTitle: `छठी रात — इमरान की खुदाई और अधूरा विराम`,
+        terrorText: `छठी रात इमरान खुद नींद में नीम की जड़ खोदने लगा। और सौ बरस से नीम की जड़ों के भीतर एक सहमी आवाज़ यहीं अटक जाती थी—"चार... पाँच... छह..."`,
+        memoryTitle: `सौ बरस की प्रतीक्षा का अंतिम पड़ाव`,
+        memoryText: `छह के बाद सात कहने वाली माँ का मुँह सूजे से सिला हुआ था। सौ बरस तक मुन्नी अपने पेड़ की बाँहों में छह पर ही ठिठकी रही।`
+      },
+      {
+        digit: `७`, word: `सात`,
+        terrorTitle: `सातवीं थाप, सात अँगूठे और सात घर`,
+        terrorText: `सातवीं थाप राघव के दरवाज़े पर पड़ी। सात आदमियों के अँगूठों ने जानकी की ज़मीन बाँटी थी, और सात घर उसी चारपाई के ऊपर सोते थे।`,
+        memoryTitle: `माँ का 'सात' — भोर का कौआ और सुकून की नींद`,
+        memoryText: `राघव ने चूने का घेरा मिटाया। जानकी ने गड्ढे में उतरकर मुन्नी का हाथ थामा और कहा—"सात।" कौआ बोला, जड़ें शांत हुईं। सालभर बाद राघव ने गुड़िया को सुलाते हुए धीरे से कहा—"सात," और बत्ती बुझा दी।`
+      }
+    ];
+
+    // ═══ DATA: FULL UNABRIDGED STORY CHAPTERS ═══════════════════════════════════
+    const CHAPTERS = [
+      {
+        id: `ch1`,
+        kicker: `पहला खंड · घटना १`,
+        title: `तीसरी दस्तक`,
+        paragraphs: [
+          `रात के ठीक सवा दो बजे भोला चौकीदार ने अपने नाम की पुकार सुनी।`,
+          `पूस की वह रात इतनी ठंडी थी कि नीम वाली गली के कुत्ते तक किसी कोने में दुबक गए थे। कोहरा ज़मीन से लगकर धीरे-धीरे रेंग रहा था और गली का इकलौता बल्ब उसके भीतर किसी बीमार आँख की तरह टिमटिमा रहा था। भोला पुराने नीम के नीचे बोरी बिछाकर बैठा था। सामने अंगीठी में दो-चार कोयले बचे थे, जिन पर वह बार-बार हथेलियाँ सेंकता और बुदबुदाता जाता था।`,
+          `"ए जी..." — भोला के हाथ वहीं ठहर गए। आवाज़ धीमी थी, थोड़ी भर्राई हुई, और इतनी जानी-पहचानी कि उसका कलेजा मुँह को आ गया। यह फूलमती की आवाज़ थी। वही फूलमती, जिसकी चिता को उसने चार बरस पहले अपने हाथों से आग दी थी।`,
+          `"ए जी, ठंड लग रही है। किवाड़ खोलो ना।" भोला ने धीरे से गर्दन घुमाई। आवाज़ उसकी अपनी कोठरी के भीतर से आ रही थी, जो गली के आख़िरी छोर पर थी। कोठरी के बाहर वही ताला लटक रहा था जिसे वह शाम को खुद लगाकर आया था। चाबी अब भी उसकी कमर में बँधी थी। भीतर से किसी ने दरवाज़े पर दस्तक दी। एक बार। फिर दूसरी बार।`,
+          `उसे अपनी माँ की कही बात याद आई कि रात में कोई अपना पुकारे, तो तीसरी पुकार से पहले जवाब मत देना। पर चार बरस का अकेलापन किसी भी सीख से भारी होता है। वह लाठी टेकता हुआ उठा और काँपते पैरों से कोठरी तक पहुँचा।`,
+          `"फूलो?" उसने किवाड़ से कान लगाकर पूछा। "तू है?" भीतर सन्नाटा छा गया। फिर किवाड़ के ठीक उस पार से, उसके कान के बिल्कुल पास, किसी ने लंबी साँस खींची। दरारों से गीली राख और सड़ी हुई मिट्टी की गंध बाहर आई।`,
+          `"जवाब दे दिया," आवाज़ ने कहा। अब वह फूलमती की नहीं थी। वह किसी की भी नहीं थी। "अब जगह दो।" ताला अपने आप झनझनाकर ज़मीन पर गिर पड़ा।`,
+          `भोला भागना चाहता था, पर उसके घुटने जवाब दे गए। किवाड़ धीरे-धीरे भीतर की ओर खुला। कोठरी के अँधेरे में कोई खड़ा नहीं था। भोला ने राहत की साँस लेनी चाही, तभी उसकी नज़र ऊपर गई। छत की कड़ी से सटकर, मकड़ी की तरह हाथ-पैर फैलाए, कोई उलटा चिपका हुआ था। उसके लंबे भीगे बाल नीचे तक झूल रहे थे और उन बालों के बीच से दो सफ़ेद, बिना पुतली की आँखें उसे देख रही थीं।`,
+          `सुबह जब गली जागी, तो भोला अपनी चारपाई पर चित पड़ा मिला। वह ज़िंदा था, पर उसकी आँखें छत पर गड़ी हुई थीं और होंठ लगातार गिनती कर रहे थे। उसके कुर्ते के बटन टूटे हुए थे और छाती पर राख के रंग के दो पंजों के निशान छपे थे। लोगों ने कहा, बूढ़े को ठंड लग गई है। उसका भतीजा उसे बैलगाड़ी जैसी पुरानी जीप में डालकर गाँव ले गया, और दोपहर होते-होते गली ने उसे भुला दिया।`,
+          `नीम वाली गली थी ही ऐसी। शिवपुर कस्बे के पुराने हिस्से में बसी इस सँकरी गली में गिनती के सात घर थे, और हर घर की दीवार दूसरे से इस तरह सटी थी कि एक रसोई में छौंक लगे तो तीन आँगनों में खाँसी उठती थी। तीसरे नंबर के घर में राघव तिवारी रहता था। वह सहकारी बैंक में क्लर्क था, उम्र पैंतीस के आसपास, स्वभाव से शांत और हिसाब का पक्का। उसकी पत्नी मीरा घर पर सिलाई का काम करती थी और सात साल की बेटी गुड़िया पूरी गली की लाडली थी।`,
+          `"पापा, मेरा लाल रिबन कहाँ है?" गुड़िया ने एक जूता पहने और दूसरा हाथ में लिए पूछा। "जहाँ तुमने रखा होगा," राघव ने अख़बार से नज़र उठाए बिना कहा। "मैंने तो सिर पर रखा था।" "तो सिर पर ही होगा।" गुड़िया ने माथा टटोला, रिबन वहीं मिला और वह खिलखिलाकर हँस पड़ी। मीरा ने रसोई से झाँककर दोनों को घूरा। "बाप-बेटी की नौटंकी ख़त्म हो गई हो तो पराठे ठंडे हो रहे हैं।"`,
+          `बाहर गली अपने रोज़ के रंग में थी। पहले घर के रिटायर्ड मास्टर हरिनारायण शुक्ल चबूतरे पर बैठे किसी बच्चे की अंग्रेज़ी सुधार रहे थे। दूसरे घर की विधवा सावित्री चाची तुलसी में जल चढ़ाते हुए दूधवाले को पानी मिलाने के लिए कोस रही थीं। सामने इमरान बिजली वाला अपनी दुकान का शटर उठा रहा था, और उसकी अम्मी पीछे से टिफ़िन लेकर दौड़ी आ रही थीं। कोने वाले घर में महीना भर पहले ब्याहकर आई कविता आँगन बुहार रही थी, और उसकी चूड़ियों की खनक पूरी गली में सुनाई देती थी।`,
+          `उस शाम नीम के नीचे महफ़िल जमी तो सावित्री चाची बोलीं, "भोला को ठंड-वंड कुछ नहीं लगी। मैंने उसकी आँखें देखी थीं।" मास्टर शुक्ल ने विज्ञान और अँगीठी के धुएँ का तर्क दिया, पर इमरान ने बताया कि अँगीठी तो बाहर नीम के नीचे पड़ी थी। फिर चाची ने राघव की ओर झुककर बताया कि जब ये घर बने थे, तब नींव खोदते हुए नीचे से एक चारपाई के चार सीधे गड़े पाये और काली मिट्टी निकली थी। ठेकेदार ने रातों-रात ईंटें चिनवा दीं, पर उसी सर्दी में वह बंद कमरे में टूटी पसलियों के साथ मरा मिला।`,
+          `रात को गुड़िया ने अपनी कॉपी में घर का चित्र बनाया—भीतर तीन लोग हाथ पकड़े थे, और घर के नीचे ज़मीन के अंदर काले रंग से रगड़-रगड़कर एक लंबी आकृति लेटी हुई बनाई गई थी। "पता नहीं, वह बन गई," गुड़िया ने कंधे उचकाए।`,
+          `आधी रात को राघव की नींद गुड़िया की आवाज़ से टूटी—"पापा, भोला बाबा बाहर गिनती कर रहे हैं।" तभी धीमे-धीमे गिनती सुनाई दी—"एक... दो... तीन... चार... पाँच..." खिड़की से कोहरे में इमरान के दरवाज़े पर गीली हथेली का निशान उभरा। "छह..." कविता के दरवाज़े पर निशान बना। "सात।" थाप राघव के दरवाज़े पर पड़ी। मीरा नींद में बोली—"कौन है? आ रही हूँ..." राघव ने उसका मुँह दबाया, पर कुंडी ऊपर उठी और हूबहू राघव की आवाज़ में बाहर से कहा गया, "मीरा, दरवाज़ा खोलो, मैं बाहर रह गया हूँ।"`
+        ],
+        hook: `जब पति उसका मुँह दबाए उसके पास खड़ा था, तो मीरा की आँखों में यह सवाल क्यों था कि इन दोनों में से असली राघव कौन है?`
+      },
+      {
+        id: `ch2`,
+        kicker: `पहला खंड · घटना २`,
+        title: `सीने पर बैठने वाली`,
+        paragraphs: [
+          `राघव ने अपना हाथ मीरा के मुँह से नहीं हटाया। बाहर से फिर उसकी ही जैसी सर्दी की खराश वाली आवाज़ आई—"गुड़िया का लाल रिबन मिल गया है। आँगन में गिरा था। दरवाज़ा खोलो।" राघव के रोंगटे खड़े हो गए क्योंकि रिबन की बात सुबह घर के भीतर ही हुई थी। तीनों अनाज के ड्रम के पीछे दुबक गए। मीरा ने मन में हनुमान चालीसा पढ़ी तो बाहर से कोई उससे एक शब्द आगे-आगे पढ़ने लगा, और फिर एक खुश्क हँसी गली में बिखर गई।`,
+          `सुबह देहरी के बाहर छोटे, नंगे पैरों के निशान थे जिनकी एड़ियाँ आगे थीं और उँगलियाँ पीछे। राघव ने पानी डालकर उन्हें धोया तो सामने इमरान को भी किवाड़ से निशान रगड़ते देखा—"सीलन है," इमरान हँसा; "इस बार ठंड भी ज़्यादा है," राघव ने कहा।`,
+          `अगले आठ दिन पूरी गली बदल गई पर किसी ने ज़बान पर बात नहीं आने दी। सावित्री चाची ने तुलसी के चारों ओर सिंदूर की रेखा खींचकर चींटियों का बहाना बनाया। मास्टर शुक्ल ने तीसरी रात बाईस बरस पहले गुज़री माँ की आवाज़ सुनी और सत्रह के पहाड़े पर दीवार में अपने कंधों पर पालथी मारे बैठी दूसरी परछाईं देखी। कविता ने आँगन की आवाज़ों से डरकर चूड़ियाँ उतार दीं; पाँचवीं रात कारख़ाने वाले पति के रूप में किसी ने उसके सामने बैठकर मिट्टी के गोले खाए और उसका आँचल पकड़ लिया। इमरान ने छठी रात कैमरा लगाया तो खुद को ही रात २:१० पर नीम के नीचे ४५ मिनट ज़मीन खोदते देखा और रिकॉर्डिंग मिटा दी। सातवीं रात सावित्री चाची की तीनों उँगलियाँ गीली ठंडी मिट्टी से काटी गईं।`,
+          `उधर गुड़िया ईंटों की दरार में रोटी डालकर बोली, "अम्मा को भूख लगती है... बहू, इतना गुस्सा नहीं करते।" पलंग के नीचे टॉर्च मारने पर धूल में साढ़े छह फ़ुट से कम न होने वाले पूरे शरीर के लेटने का निशान दिखा। एक दोपहर मीरा की सिलाई मशीन बिना पैर रखे चलती रही और कुर्ते पर धागे से सिला गया—हटो। हटो। हटो।`,
+          `इतवार को राघव भोला के गाँव गया। भोला नंगी ज़मीन पर बैठा था और चारपाई पर लेटने से चीख़ता था। उसने राघव की कलाई जकड़कर बताया—"तीसरा घर उसके सिरहाने पर बना है, बाबू। नाम मत पूछो। पहले वह कहती है। फिर वह बैठती है। फिर वह ले जाती है।" उसने कुर्ता उठाया तो सीने के पंजे भीतर धँस चुके थे और खाल के नीचे कुछ हिल रहा था।`,
+          `नौवीं अमावस की रात राघव ने जागने की ठानी, पर २:१० पर घड़ी रुकी और वह बिना जाने चित पड़ा मिला—गर्दन और उँगलियाँ जकड़ी हुईं। पलंग के नीचे से खर्र-खर्र नाख़ून चले। बर्फ़ जैसी उँगलियों के सहारे उलटी मुड़ी कोहनियों और भीगे बालों वाली आकृति मकड़ी की तरह रज़ाई पर चढ़कर उसकी छाती पर बैठ गई। उसने मुँह पर लगे मोटे काले धागे के टाँके खींचे। भीतर दाँत-जीभ की जगह भरी मिट्टी से सबकी आवाज़ें और गुड़िया की आवाज़ आई—"पापा..." उसने राघव की यादें खींचनी शुरू कीं और हथेली सीने में धँसाकर कहा—"मेरी चारपाई पर सात घर सोते हैं। अगली अमावस तक मेरी जगह खाली करो। नहीं तो हर घर से एक को अपने साथ नीचे सुलाऊँगी। और पहला घर मैंने चुन लिया है।"`,
+          `राघव की चीख से मीरा जागी; मुँह से काली मिट्टी गिरी। उसी पल सातों दरवाज़े एक साथ खुले और आठ दिन का झूठ ढह गया। तभी मीरा चीख़ी—"गुड़िया कहाँ है?" फ़र्श की दो ईंटों की दरार में लाल रिबन का सिरा नीचे खिंच रहा था, और गहराई से हँसती आवाज़ आई—"पापा, आप भी आ जाओ। यहाँ नीचे बहुत सारी चारपाइयाँ हैं।"`
+        ],
+        hook: `जिस घर की नींव के नीचे से उसकी अपनी बेटी बुला रही हो, क्या राघव उस फ़र्श को तोड़ने की हिम्मत करेगा, यह जानते हुए कि नीचे से केवल गुड़िया ही ऊपर न आए?`
+      },
+      {
+        id: `ch3`,
+        kicker: `दूसरा खंड · घटना ३`,
+        title: `फ़र्श के नीचे`,
+        paragraphs: [
+          `इमरान अपनी दुकान से लोहे की सब्बल ले आया। सावित्री चाची के रोकने पर भी मीरा ने नंगे हाथों से टूटी ईंट निकाली। मास्टर शुक्ल ने धोती कमर में खोंसकर मिट्टी हटाई, कविता का पति टोकरी फेंकता गया और अम्मी आयतें पढ़ते हुए मीरा का बहता हाथ बाँधने लगीं। जिस गली ने आठ दिन नज़रें चुराई थीं, वह एक कमरे में कंधे से कंधा भिड़ाकर खड़ी थी।`,
+          `तीन हाथ नीचे काली, साबुत चारपाई निकली, जिस पर बान की जगह पेड़ की महीन जड़ें बुनी थीं। उस पर गुड़िया चित लेटी थी, और बगल में किसी के अभी-अभी उठकर जाने का लंबा गड्ढा था। इमरान ने कैंची से जड़ें काटीं—हर कटी जड़ से लाल रस निकलता और दूर से कराहने की आवाज़ आती। बचकर निकलने पर गुड़िया ने माँ को देखा और बोली, "एक।"`,
+          `सुबह नीम के नीचे सबने अपनी-अपनी बात कही। तभी भोला के भतीजे ने आकर बताया कि चाचा रात सवा दो बजे गुज़र गए और कह गए कि अमावस से अमावस तक का समय है। तीसरे दिन चाची के मायके के गाँव से पंडित रामाशंकर और उनका चेला मोहन आए। चारपाई देखकर पंडित जी ने कहा कि कोई इस पर लेटा था और उसे लेटे-लेटे ही मिट्टी दे दी गई। उन्होंने भूमि-शांति के लिए सातों देहरियों पर दीये, नीम के नीचे हवन और गड्ढे पर पिंडदान का विधान बताया।`,
+          `बीच के पच्चीस दिन सातों परिवार मास्टर जी की बैठक व आँगन में एक साथ सोए। पाँचवें दिन कविता और उसके पति ने बस से शहर छोड़ने की कोशिश की, पर तीन घंटे चलने के बाद भी बस ने उन्हें सुबह सात बजे उसी नीम के पेड़ के सामने उतार दिया। ग्यारहवीं रात मास्टर जी घसीटकर दीवार पर ऊपर ले जाए गए और उनकी दाईं बाँह दो जगह से टूट गई; लौटकर उन्होंने बाएँ हाथ से आहुति देने की आज्ञा ली। सत्रहवें दिन नाम लिखते हुए पंडित जी की तीन उँगलियाँ पीछे मुड़कर टूट गईं। पच्चीसवीं शाम गुड़िया ने कहा—"पच्चीस। कल तुम आग जलाओगे, पंडित। मैं भी अपनी जलाऊँगी।" उसी रात सारा घी, तिल और जौ कीड़ों से भर गया और सोते मोहन के मुँह से आवाज़ आई—"मेरे लिए तूने क्या बचाया है?"`
+        ],
+        hook: `जब पूजा की सामग्री तक उसके हाथ से नहीं बची, तो क्या सात घरों का अनुष्ठान उस आग तक पहुँच पाएगा जिसे बुझाने का वादा वह पहले ही कर चुकी थी?`
+      },
+      {
+        id: `ch4`,
+        kicker: `दूसरा खंड · घटना ४`,
+        title: `पूर्णाहुति`,
+        paragraphs: [
+          `इमरान साइकिल से दूसरे क़स्बे जाकर नया घी, तिल और जौ लाया। सातों देहरियों पर दीये जले, नीम के नीचे चूने का घेरा बना और राघव के कमरे तक लाल मौली बाँधी गई। घेरे में मास्टर शुक्ल, सावित्री चाची, राघव, सारी चूड़ियाँ पहने कविता, इमरान की जगह तस्बीह थामे अम्मी और अन्य प्रतिनिधि बैठे; गुड़िया को मीरा की गोद में रखा गया।`,
+          `रात ग्यारह बजे पहली आहुति पड़ी। बारह बजते ही सातों दीये एक-एक करके बुझे और कोहरे ने घेरे को घेर लिया। कोहरे से मास्टर जी की दिवंगत माँ, चाची के पति, कविता की माँ और अम्मी के परदेस गए बड़े बेटे की आवाज़ें आईं। सबने आँखें बंद रखीं। फिर मोहन का मंत्र रुका—उसकी गर्दन घूमी और उसने जलती समिधा पंडित जी के टूटे पंजे पर दबा दी। इमरान ने कूदकर मोहन को ज़मीन पर गिराया और उसकी छाती पर बैठकर उसे संभाले रखा। ज़मीन के नीचे से नाख़ून खुरचने लगे और जड़ों ने टखने जकड़ लिए।`,
+          `रात दो बजे मौली थामे राघव पिंड लेकर अपने कमरे में पहुँचा तो पलंग पर ख़ुद को ही लेटा पाया—"जो महीने भर से मेरे घर में घूम रहा है, वह तू है।" राघव के हाथ काँपे क्योंकि माँ का चेहरा और गुड़िया का जन्म उसे सचमुच याद नहीं आ रहे थे। तभी बाहर से गुड़िया की परिचित आवाज़ आई—"पापा, मेरा लाल रिबन कहाँ है?" राघव ने स्वाभाविक उत्तर दिया—"जहाँ तुमने रखा होगा"—जिसे लेटा हुआ आदमी नहीं जानता था। राघव ने गड्ढे में पिंड रखकर क्षमा माँगी।`,
+          `बाहर स्वाहा गूँजा, सातों दीये खुद जल उठे और कोहरा छँट गया। पर हवन कुंड के पार चूने के घेरे के भीतर वह स्त्री पालथी मारे बैठी थी—टाँके खुले, राख की दरारों के नीचे एक युवा स्त्री का चेहरा। उसने गरम राख उठाकर गिराई और कहा—"आग तूने पूरी कर दी। मैं बँध गई। पर जाऊँगी नहीं। पिंड एक दिया। उस चारपाई पर हम दो लेटे थे।" और तब सबने देखा कि गुड़िया मीरा की गोद में नहीं, उस स्त्री की गोद में सिर रखे लेटी थी।`
+        ],
+        hook: `जिस दूसरे का नाम तक कोई नहीं जानता, उसका हिसाब चुकाने के लिए क्या वह राघव की बेटी को ही अपनी गोद में रख लेगी?`
+      },
+      {
+        id: `ch5`,
+        kicker: `तीसरा खंड · घटना ५`,
+        title: `दूसरा कौन था`,
+        paragraphs: [
+          `मीरा घेरे में दौड़ी पर अदृश्य दीवार से टकराकर गिर पड़ी। उधर वह स्त्री दो-दो कोहनियों वाली लंबी बाँहों से बड़ी कोमलता से गुड़िया के बालों में उँगलियाँ फेरते हुए गाँव की बोली में गुनगुना रही थी—"सात तक गिन ले, नींद आ जाएगी।" गुड़िया ने कहा—"एक।" पंडित जी ने कहा कि भोर होते ही घेरा टूटेगा और वह नीचे जाएगी।`,
+          `तब कविता बोली—"वह अब भी कुछ खोज रही है... मुझे पता है कि जो अकेला होता है, वह घर के हर कोने में किसी को खोजता है। अगर हम उस दूसरे को ढूँढ़ दें?" मास्टर शुक्ल को अपनी दुछत्ती पर पड़ा दादा (पटवारी) का बस्ता याद आया। कैथी लिपि की बही में लिखा था: "संवत् उन्नीस सौ बावन। मरी का साल। गाँव के बाहर की ज़मीन, मुसम्मात जानकी, बेवा, मय एक लड़की। जानकी और उसकी लड़की मरी में गुज़रीं। ज़मीन लावारिस। सात आदमियों में बराबर बाँटी गई।" सात अँगूठों में एक नाम मास्टर जी के परदादा का था।`,
+          `मास्टर जी ने घेरे के पास घुटने टेककर पुकारा—"जानकी।" नीम की पत्तियाँ काँप उठीं, बुझे कोयले दहक उठे। वह खड़ी होती चली गई और मास्टर जी को गर्दन से हवा में उठा लिया—"सौ बरस में किसी ने मेरा नाम नहीं लिया। और लिया तो उसके ख़ून ने।" तब अम्मी उठीं, सिर का दुपट्टा ठीक किया और बस इतना पूछा—"बहन, तेरी लड़की का क्या नाम था?"`,
+          `वह बाँह वहीं रुक गई। राख की दरारों में कुछ गीला चमका—"मुन्नी।" उसने गुड़िया को छाती से लगाकर पूछा—"सुनोगे? पर मैं मुँह से नहीं कहूँगी। मुँह तो उन्होंने सी दिया था।" उसने हथेली ज़मीन पर पटकी, और राघव ने पाया कि वह बान से कसी एक नई चारपाई पर लेटा है, जहाँ सात साल की एक लड़की उँगलियों पर गिनती सीख रही है।`
+        ],
+        hook: `अगर उस रात की कहानी उसे देखनी नहीं, जीनी पड़े, तो क्या राघव उसके अंत से पहले जाग पाएगा?`
+      },
+      {
+        id: `ch6`,
+        kicker: `तीसरा खंड · घटना ६`,
+        title: `सात तक गिन ले`,
+        paragraphs: [
+          `राघव जानकी के भीतर था—उसी की आँखों से देख रहा था और उँगलियों में हल्दी-अजवायन की महक सूँघ रहा था। गाँव के बाहर मिट्टी की कोठरी के आगे मुन्नी का रोपा कमर भर ऊँचा नीम का पौधा था। जानकी दाई थी। रात में अँधेरे से डरती मुन्नी को सुलाने के लिए वह उसकी उँगलियाँ मोड़कर कहती—"सात तक गिन ले, नींद आ जाएगी।" मुन्नी अक्सर पाँच पर अटकती और चोटी में लाल मौली का धागा बाँधती थी।`,
+          `फिर मरी आई। जानकी घर-घर काढ़ा पिलाती, पर जहाँ वह जाती वहाँ लोग पहले से मर रहे होते। लोगों ने बात उलटकर पढ़ ली—जहाँ जानकी जाती है, वहाँ मौत जाती है। एक शाम सात आदमी गुड़ और गरम दूध लेकर आए। जानकी ने सम्मान में आधा मुन्नी को पिलाया और आधा खुद पी लिया। जागी तो चारपाई गड्ढे की ओर ले जाई जा रही थी। शाप के डर से उन लोगों ने सूजे और काले धागे से उसका मुँह सी दिया। हर टाँके पर जानकी की आँखें बेटी पर टिकी रहीं कि अभी मत जागना।`,
+          `दूसरी टोकरी मिट्टी पर मुन्नी जाग गई। उसने रोने के बजाय उँगलियों पर गिनती शुरू की—"एक... दो..." तीन पर वह गड्ढे से चढ़कर नीम के पौधे की ओर भागी। पीछे फावड़ा लेकर कोई गया। जानकी को केवल दूर होती गिनती सुनाई दी—"चार... पाँच... छह..." फिर कुछ नहीं। सात कभी नहीं आया। सौ बरस तक ऊपर खेत जोते गए, ईंटें रखी गईं, घर बने, और नीचे जानकी अपनी बच्ची के 'सात' की प्रतीक्षा करती रही।`,
+          `अँधेरे से बाहर लौटते समय जानकी का भार फिर राघव के सीने पर लौटा और उसकी स्मृतियाँ खिंचने लगीं। तभी ऊपर से मीरा की साफ़ आवाज़ आई—"जानकी, मेरे पति को छोड़ दे। मैं तेरी मुन्नी को ढूँढ़ूँगी। माँ से माँ का वादा है। और न मिली तो उसकी जगह मैं तेरे साथ लेटूँगी।" राघव की आँख खुली तो मीरा चूने की रेखा के भीतर पाँव रख चुकी थी। "जब तक कौआ न बोले," जानकी ने कहा।`
+        ],
+        hook: `क्या राघव के पास इतना समय है कि वह सौ बरस पहले खोई हुई बच्ची को ढूँढ़ ले, इससे पहले कि भोर का पहला कौआ उसकी पत्नी को भी मिट्टी के हवाले कर दे?`
+      },
+      {
+        id: `ch7`,
+        kicker: `तीसरा खंड · घटना ७`,
+        title: `सातवीं गिनती`,
+        paragraphs: [
+          `"नीम!" राघव ने इमरान से पूछा कि उस रात वह कहाँ खोद रहा था। इमरान ने पेड़ के पीछे सबसे मोटी जड़ के पास सब्बल मारी। मीरा के पैर टख़नों तक ज़मीन में धँस रहे थे। सौ बरस पहले जिस ज़मीन पर सात जनों ने मिट्टी डाली थी, आज सात घर उससे मिट्टी निकाल रहे थे। बार-बार ढहती मिट्टी को देखकर पंडित जी ने कहा कि यह उस रात का पाप है जो ख़ुद को दबाए रखना चाहता है। जब पगड़ीधारी सात धुँधले पूर्वजों ने रोकने की कोशिश की, तो मास्टर शुक्ल ने सातों नाम ज़ोर-ज़ोर से पढ़कर उनका भय धुएँ की तरह बिखेर दिया।`,
+          `चार हाथ नीचे राघव की उँगलियों को रंग उड़ी लाल मौली मिली। नीम की जड़ों ने घड़े जैसा छोटा पिंजरा बनाकर सौ बरस मुन्नी की नन्ही अस्थियों को अपनी बाँहों में सँभाले रखा था—कोई उसे मार नहीं पाया था, वह अपने पौधे से लिपटकर जाड़े की रात में गिनते-गिनते सो गई थी। गड्ढे की तली से सहमी आवाज़ उठी—"एक... दो... तीन... चार... पाँच... छह..."`,
+          `जानकी अपने बंधन पर हाथ पटककर तड़पने लगी, पर पंडित जी ने घेरा खोलने से मना किया। राघव ने अपनी पत्नी, अपनी सोती बेटी और उस माँ की आँखों को याद किया जो टाँके लगते समय भी सिर्फ़ अपनी बच्ची को देख रही थी। उसने झुककर अपनी हथेली से चूने की रेखा मिटा दी—"जाओ, उसे सात सुनाओ।"`,
+          `जानकी ने गुड़िया को राघव की बाँहों में रखा और गड्ढे में उतरी। जड़ें खुल गईं। वह नन्ही अस्थियों के पास करवट से लेट गई और "एक... दो... तीन... चार... पाँच... छह..." के बाद काँपते होंठों से बोली—"सात।" दूर पेड़ पर कौआ बोला। एक मोटी धोती वाली युवती ने मीरा की ओर सिर हिलाया, आँखें मूँदीं, और वहाँ केवल मिट्टी, जड़ें व अस्थियाँ रह गईं। गुड़िया जागी—"पापा, भूख लगी है। पराठा किनारे वाला मत देना।"`,
+          `उसी दोपहर दो पिंड बने, अम्मी ने दुआ पढ़ी, मास्टर जी ने बही में ज़मीन जानकी और मुन्नी के नाम लिख दी। सालभर बाद पूस की शाम फिर नीम के नीचे महफ़िल जमी। पेड़ के तने के पास एक दीया जलता है और भोला की लाठी टिकी रहती है। अब गली में कोई बात भीतर नहीं दबाई जाती। उस रात राघव ने गुड़िया की उँगलियाँ मोड़ते हुए पाँच और छह के बाद धीरे से कहा—"सात," और बत्ती बुझा दी।`
+        ],
+        hook: `समाप्त — "सात," उसने धीरे से कहा, और बत्ती बुझा दी।`
+      }
+    ];
+
+    // ═══ STATE & GLOBAL HELPERS ════════════════════════════════════════════════
+    let currentBeat = 0;
+
+    function setElText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function toggleClass(id, className, force) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle(className, force);
+    }
+
+    // ═══ BUILD & RENDER STICKY MAP ══════════════════════════════════════════════
+    function renderGraphic(index) {
+      const i = Math.max(0, Math.min(BEATS.length - 1, index));
+      currentBeat = i;
+      const b = BEATS[i];
+
+      setElText(`mapBeatBadge`, b.badge);
+      setElText(`mapTimeBadge`, b.time);
+      setElText(`mapCountBadge`, b.countBadge);
+      setElText(`mapDynamicCaption`, b.caption);
+      setElText(`svgCotNote`, b.cotNote);
+
+      const allHouses = [`bhola`, `1`, `2`, `3`, `4`, `5`, `6`, `7`];
+      allHouses.forEach(function(h) {
+        const g = document.getElementById(`svg-house-` + h);
+        if (!g) return;
+        g.classList.toggle(`is-highlighted`, b.highlights.indexOf(h) !== -1);
+        g.classList.toggle(`is-danger`, b.danger.indexOf(h) !== -1);
+        g.classList.toggle(`is-peace`, b.peace.indexOf(h) !== -1);
+      });
+
+      toggleClass(`svgTrailLayer`, `is-visible`, b.showTrail);
+      toggleClass(`svgCrackLayer`, `is-visible`, b.showCrack);
+      toggleClass(`svgRitualLayer`, `is-visible`, b.showRitual);
+      toggleClass(`svgDiyasLayer`, `is-visible`, b.showDiyas);
+      toggleClass(`svgMunniLayer`, `is-visible`, b.showMunni);
+      toggleClass(`svgPeaceLayer`, `is-visible`, b.showPeace);
+
+      for (let d = 0; d < BEATS.length; d++) {
+        const dot = document.getElementById(`dot-` + d);
+        if (dot) dot.classList.toggle(`is-active`, d === i);
+      }
+
+      const prevBtn = document.getElementById(`btnPrevBeat`);
+      const nextBtn = document.getElementById(`btnNextBeat`);
+      if (prevBtn) prevBtn.disabled = (i === 0);
+      if (nextBtn) nextBtn.disabled = (i === BEATS.length - 1);
+    }
+
+    function jumpToBeat(index) {
+      const target = Math.max(0, Math.min(BEATS.length - 1, index));
+      const stepEl = document.querySelector(`.scrolly .step[data-step="${target}"]`);
+      activate(target);
+      if (stepEl) {
+        stepEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function focusHouseFromMap(houseId) {
+      selectHouse(houseId);
+      const sec = document.getElementById(`houses-section`);
+      if (sec) {
+        sec.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleMapKey(event, houseId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        focusHouseFromMap(houseId);
+      }
+    }
+
+    // ═══ ENGINE (Scrollytelling with Scrollama + IntersectionObserver fallback) ═
+    const stepsContainer = document.getElementById(`stepsContainer`);
+    if (stepsContainer) {
+      BEATS.forEach(function(s, i) {
+        stepsContainer.insertAdjacentHTML(`beforeend`,
+          `<div class="step" data-step="${i}">` +
+            `<article class="step-card">` +
+              `<div class="step-meta">` +
+                `<span class="badge badge-brass">${s.badge}</span>` +
+                `<span class="coord-label">${s.time}</span>` +
+              `</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body1}</p>` +
+              `<p>${s.body2}</p>` +
+              `<blockquote class="step-quote">${s.quote}</blockquote>` +
+            `</article>` +
+          `</div>`
+        );
+      });
+    }
+
+    const stepNodes = document.querySelectorAll(`.scrolly .step`);
+    function activate(i) {
+      stepNodes.forEach(function(n) { n.classList.remove(`is-active`); });
+      if (stepNodes[i]) stepNodes[i].classList.add(`is-active`);
+      renderGraphic(i);
+    }
+
+    // Render valid initial state immediately
+    activate(0);
+
+    if (window.scrollama) {
+      const sc = scrollama();
+      sc.setup({ step: `.scrolly .step`, offset: 0.55 }).onStepEnter(function(resp) {
+        activate(resp.index);
+      });
+      window.addEventListener(`resize`, sc.resize);
+    } else if (window.IntersectionObserver) {
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            activate(Number(e.target.dataset.step));
+          }
+        });
+      }, { rootMargin: `-42% 0px -42% 0px`, threshold: 0 });
+      stepNodes.forEach(function(n) { io.observe(n); });
+    }
+
+    // ═══ SECTION 2: SEVEN HOUSES EXPLORER & TABLE ═══════════════════════════════
+    function buildHousesExplorer() {
+      const selector = document.getElementById(`houseSelector`);
+      const tbody = document.getElementById(`housesSummaryBody`);
+      if (selector) {
+        HOUSES.forEach(function(h) {
+          selector.insertAdjacentHTML(`beforeend`,
+            `<button type="button" class="house-tab" id="tab-${h.id}" role="tab" aria-selected="false" onclick="selectHouse('${h.id}')">` +
+              `<span class="tab-num">${h.code}</span>` +
+              `<span class="tab-name">${h.shortName}</span>` +
+            `</button>`
+          );
+        });
+      }
+      if (tbody) {
+        HOUSES.forEach(function(h) {
+          tbody.insertAdjacentHTML(`beforeend`,
+            `<tr>` +
+              `<td><strong>${h.code}</strong></td>` +
+              `<td>${h.residents}</td>` +
+              `<td>${h.secret}</td>` +
+              `<td>${h.excuse.replace(`गली वालों से बहाना: `, ``)}</td>` +
+              `<td>${h.truth}</td>` +
+            `</tr>`
+          );
+        });
+      }
+      selectHouse(`h3`);
+    }
+
+    function selectHouse(id) {
+      let found = HOUSES[0];
+      for (let i = 0; i < HOUSES.length; i++) {
+        if (HOUSES[i].id === id) {
+          found = HOUSES[i];
+          break;
+        }
+      }
+      HOUSES.forEach(function(h) {
+        const tab = document.getElementById(`tab-` + h.id);
+        if (tab) {
+          const isSel = (h.id === found.id);
+          tab.classList.toggle(`is-selected`, isSel);
+          tab.setAttribute(`aria-selected`, isSel ? `true` : `false`);
+        }
+      });
+
+      setElText(`houseCodeBadge`, found.code);
+      setElText(`houseNightBadge`, found.night);
+      setElText(`houseResidentsLabel`, found.residents);
+      setElText(`houseTitle`, found.title);
+      setElText(`houseExcuse`, found.excuse);
+      setElText(`houseSecretText`, found.secret);
+      setElText(`houseTruthText`, found.truth);
+    }
+
+    // ═══ SECTION 3: PATWARI LEDGER & 25-DAY RITUAL ══════════════════════════════
+    function setLedgerMode(mode) {
+      const data = LEDGER_MODES[mode] || LEDGER_MODES.past;
+      setElText(`ledgerEraBadge`, data.era);
+      setElText(`ledgerPrimaryText`, data.primary);
+      setElText(`ledgerSecondaryText`, data.secondary);
+      setElText(`thumbCaption`, data.caption);
+
+      const btnPast = document.getElementById(`btnLedgerPast`);
+      const btnPres = document.getElementById(`btnLedgerPresent`);
+      if (btnPast) {
+        btnPast.classList.toggle(`btn-primary`, mode === `past`);
+      }
+      if (btnPres) {
+        btnPres.classList.toggle(`btn-primary`, mode === `present`);
+      }
+
+      const grid = document.getElementById(`thumbGrid`);
+      if (grid) {
+        grid.innerHTML = ``;
+        const labels = [`१`, `२`, `३`, `४`, `५`, `६`, `७`];
+        labels.forEach(function(lbl, idx) {
+          const cls = mode === `past` ? `is-guilt` : `is-atonement`;
+          const sub = mode === `past` ? `अँगूठा ${lbl}` : `दीया ${lbl}`;
+          grid.insertAdjacentHTML(`beforeend`,
+            `<div class="thumb-mark ${cls}" title="${sub}">${sub}</div>`
+          );
+        });
+      }
+    }
+
+    function buildRitualTimeline() {
+      const container = document.getElementById(`ritualDays`);
+      if (!container) return;
+      RITUAL_DAYS.forEach(function(item, idx) {
+        container.insertAdjacentHTML(`beforeend`,
+          `<button type="button" class="day-btn" id="day-btn-${idx}" onclick="selectRitualDay(${idx})">${item.day}</button>`
+        );
+      });
+      selectRitualDay(0);
+    }
+
+    function selectRitualDay(idx) {
+      const item = RITUAL_DAYS[idx] || RITUAL_DAYS[0];
+      RITUAL_DAYS.forEach(function(_, i) {
+        const b = document.getElementById(`day-btn-` + i);
+        if (b) b.classList.toggle(`is-active`, i === idx);
+      });
+      setElText(`ritualDayLabel`, item.day);
+      setElText(`ritualDayTitle`, item.title);
+      setElText(`ritualDayDesc`, item.desc);
+    }
+
+    // ═══ SECTION 4: INTERACTIVE COUNTING 1 TO 7 ═════════════════════════════════
+    function buildCountingStrip() {
+      const strip = document.getElementById(`countStrip`);
+      if (!strip) return;
+      COUNTS.forEach(function(c, idx) {
+        const extraCls = idx === 6 ? ` is-seven` : ``;
+        strip.insertAdjacentHTML(`beforeend`,
+          `<button type="button" class="count-node${extraCls}" id="count-btn-${idx}" role="tab" aria-selected="false" onclick="selectCount(${idx})">` +
+            `<span class="count-digit">${c.digit}</span>` +
+            `<span class="count-word">${c.word}</span>` +
+          `</button>`
+        );
+      });
+      selectCount(5);
+    }
+
+    function selectCount(idx) {
+      const item = COUNTS[idx] || COUNTS[0];
+      COUNTS.forEach(function(_, i) {
+        const b = document.getElementById(`count-btn-` + i);
+        if (b) {
+          const isAct = (i === idx);
+          b.classList.toggle(`is-active`, isAct);
+          b.setAttribute(`aria-selected`, isAct ? `true` : `false`);
+        }
+      });
+      setElText(`countTerrorTitle`, item.terrorTitle);
+      setElText(`countTerrorText`, item.terrorText);
+      setElText(`countMemoryTitle`, item.memoryTitle);
+      setElText(`countMemoryText`, item.memoryText);
+    }
+
+    // ═══ SECTION 5: COMPLETE STORY CHAPTER READER ═══════════════════════════════
+    function buildStoryReader() {
+      const container = document.getElementById(`chaptersContainer`);
+      if (!container) return;
+      CHAPTERS.forEach(function(ch, idx) {
+        let parasHtml = ``;
+        ch.paragraphs.forEach(function(p) {
+          parasHtml += `<p>${p}</p>`;
+        });
+        const openAttr = idx === 0 ? ` open` : ``;
+        container.insertAdjacentHTML(`beforeend`,
+          `<details class="story-chapter" id="${ch.id}"${openAttr}>` +
+            `<summary>` +
+              `<div class="chapter-title-group">` +
+                `<span class="chapter-kicker">${ch.kicker}</span>` +
+                `<span class="chapter-heading">${ch.title}</span>` +
+              `</div>` +
+              `<span class="chapter-toggle-hint">पढ़ें / समेटें</span>` +
+            `</summary>` +
+            `<div class="chapter-prose">` +
+              parasHtml +
+              `<p class="chapter-hook">${ch.hook}</p>` +
+            `</div>` +
+          `</details>`
+        );
+      });
+    }
+
+    function toggleAllChapters(openState) {
+      const items = document.querySelectorAll(`.story-chapter`);
+      items.forEach(function(el) {
+        el.open = openState;
+      });
+    }
+
+    // Initialize all interactive modules
+    buildHousesExplorer();
+    setLedgerMode(`past`);
+    buildRitualTimeline();
+    buildCountingStrip();
+    buildStoryReader();
+  </script>
+</body>
+</html>
