@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>StoryVerse | Stories Beyond Imagination</title>
+<meta name="description" content="Discover unforgettable stories, mysteries, romance and adventures at StoryVerse.">
 
 <style>
 * {
@@ -16,7 +17,7 @@
 
 body {
     background: #101114;
-    color: #ffffff;
+    color: #fff;
     font-family: Arial, sans-serif;
 }
 
@@ -26,6 +27,7 @@ header {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #292a30;
+    background: #151519;
 }
 
 .logo {
@@ -42,39 +44,53 @@ nav a {
     font-size: 14px;
 }
 
+nav a:hover {
+    color: #d9b56d;
+}
+
 .hero {
-    padding: 75px 7%;
-    background: linear-gradient(120deg, #252027, #101114);
+    padding: 85px 7%;
+    background: linear-gradient(120deg, #29232a, #101114);
 }
 
 .hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #d9b56d;
 }
 
 .hero p {
     color: #b7b7b7;
-    max-width: 500px;
-    line-height: 1.7;
-}
-
-.hero span {
-    color: #d9b56d;
+    max-width: 520px;
+    line-height: 1.8;
+    font-size: 15px;
 }
 
 .section {
-    padding: 45px 7%;
+    padding: 50px 7%;
 }
 
-.section h2 {
-    font-size: 25px;
-    margin-bottom: 25px;
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: #999;
+    font-size: 14px;
 }
 
 .stories {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 240px));
+    gap: 25px;
 }
 
 .story {
@@ -82,52 +98,77 @@ nav a {
     border-radius: 12px;
     overflow: hidden;
     transition: 0.3s;
+    border: 1px solid #292a30;
 }
 
 .story:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    border-color: #d9b56d;
+}
+
+.poster-link {
+    display: block;
+    text-decoration: none;
 }
 
 .poster {
-    height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    background: linear-gradient(145deg, #343039, #151318);
-    color: #e3c17d;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #252027;
 }
 
-.poster h3 {
-    font-size: 25px;
-    letter-spacing: 2px;
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.story:hover .poster img {
+    transform: scale(1.04);
 }
 
 .details {
-    padding: 16px;
+    padding: 17px;
+}
+
+.genre {
+    display: inline-block;
+    color: #d9b56d;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
 }
 
 .details h3 {
-    margin-bottom: 8px;
+    font-size: 18px;
+    margin-bottom: 10px;
 }
 
 .details p {
     color: #aaa;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.7;
 }
 
 .read {
     display: inline-block;
-    margin-top: 15px;
+    margin-top: 17px;
     background: #d9b56d;
     color: #151515;
     text-decoration: none;
-    padding: 10px 17px;
+    padding: 11px 18px;
     border-radius: 5px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
+    transition: 0.2s;
+}
+
+.read:hover {
+    background: #f0d397;
 }
 
 footer {
@@ -144,33 +185,41 @@ footer {
     }
 
     .logo {
-        font-size: 20px;
+        font-size: 19px;
     }
 
     nav a {
-        margin-left: 10px;
+        margin-left: 12px;
         font-size: 12px;
     }
 
     .hero {
-        padding: 55px 6%;
+        padding: 60px 6%;
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 33px;
     }
 
     .section {
-        padding: 35px 5%;
+        padding: 38px 5%;
     }
 
     .stories {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .details {
+        padding: 12px;
+    }
+
+    .details h3 {
+        font-size: 15px;
     }
 
     .poster {
-        height: 190px;
+        aspect-ratio: 2 / 3;
     }
 }
 </style>
@@ -199,17 +248,28 @@ footer {
 
 <section class="section" id="stories">
 
-    <h2>Featured Stories</h2>
+    <div class="section-heading">
+        <h2>Featured Stories</h2>
+        <p>Discover stories worth getting lost in.</p>
+    </div>
 
     <div class="stories">
 
-        <div class="story">
+        <article class="story">
 
-            <div class="poster">
-                <h3>NEEM<br>WALI<br>GALI</h3>
-            </div>
+            <a class="poster-link" href="stories/neem-gali.html"
+               aria-label="Read Neem Wali Gali">
+                <div class="poster">
+                    <img
+                        src="assets/posters/neem-gali.png"
+                        alt="Neem Wali Gali cinematic story poster">
+                </div>
+            </a>
 
             <div class="details">
+
+                <span class="genre">Mystery • Drama</span>
+
                 <h3>Neem Wali Gali</h3>
 
                 <p>
@@ -221,9 +281,10 @@ footer {
                    href="stories/neem-gali.html">
                    READ STORY →
                 </a>
+
             </div>
 
-        </div>
+        </article>
 
     </div>
 </section>
